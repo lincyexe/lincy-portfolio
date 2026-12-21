@@ -1,0 +1,37 @@
+/* CV Léo LINCY-GARCIA : une page A4, sobre. Les polices sont injectées par build.mjs (Inter, licence OFL). */
+@font-face{font-family:Inter;font-weight:400;src:url("fonts/inter-400.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url("fonts/inter-600.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:700;src:url("fonts/inter-700.woff2") format("woff2")}
+
+:root{--accent:#1F3A5F;--ink:#141414;--muted:#454545;--rule:#cfd4da}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm}
+body{font-family:Inter,sans-serif;color:var(--ink);font-size:9.8pt;line-height:1.42;padding:14mm 18mm 12mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+header{border-bottom:.5mm solid var(--accent);padding-bottom:3.2mm}
+h1{font-size:23pt;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.objective{margin-top:1.8mm;font-size:10.4pt;font-weight:600;color:var(--accent);line-height:1.4}
+.contact{margin-top:2.4mm;font-size:9pt;color:var(--muted)}
+.contact span{white-space:nowrap}
+.contact span+span::before{content:"·";margin:0 2mm;color:var(--accent);font-weight:700}
+
+h2{font-size:9.4pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border-bottom:.25mm solid var(--rule);padding-bottom:.8mm;margin:6mm 0 2.8mm}
+
+/* Formation et expériences : même charte (titre en gras, sous-titre, description) */
+.e{margin-bottom:3.2mm;break-inside:avoid}
+.e:last-child{margin-bottom:0}
+.e .head{font-weight:700;font-size:10.2pt}
+.e .sub{font-weight:600;color:var(--accent)}
+.e p{color:var(--muted)}
+.e ul{color:var(--muted);padding-left:4mm;margin-top:.6mm}
+.e li{margin-bottom:.5mm}
+.e li b{color:var(--ink);font-weight:600}
+
+.row{display:grid;grid-template-columns:29mm 1fr;gap:3mm;margin-bottom:1.4mm}
+.row:last-child{margin-bottom:0}
+.row .label{font-weight:700}
+.row .val div{color:var(--muted)}
+.row .val b{color:var(--ink);font-weight:600}
+.note{font-size:8.2pt}
+sup{font-size:.65em;line-height:0}

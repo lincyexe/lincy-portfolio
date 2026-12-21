@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>lincy — Étudiant développeur · Epitech</title>
+  <meta name="description" content="lincy, étudiant développeur à Epitech Mulhouse. Recherche un stage de juillet à décembre 2027.">
+  <meta id="meta-theme-color" name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://lincy-portfolio.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="lincy">
+  <meta property="og:title" content="lincy — Étudiant développeur · Epitech">
+  <meta property="og:description" content="Étudiant en 1re année à Epitech Mulhouse. Stage recherché : juillet – décembre 2027.">
+  <meta property="og:url" content="https://lincy-portfolio.pages.dev/">
+  <meta property="og:image" content="https://lincy-portfolio.pages.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lincy-portfolio.pages.dev/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/portrait/lincy-nyc-960.webp 960w, assets/img/portrait/lincy-nyc.webp 1500w" imagesizes="(max-width: 859px) 100vw, 64vw">
+
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/project.css">
+  <link rel="stylesheet" href="css/sections/photos.css">
+  <link rel="stylesheet" href="css/sections/dock.css">
+  <link rel="stylesheet" href="css/sections/windows.css">
+  <link rel="stylesheet" href="css/sections/terminal.css">
+  <link rel="stylesheet" href="css/sections/cv.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#intro" aria-label="lincy">lincy<span class="brand__cursor" aria-hidden="true"></span></a>
+      <p class="header-clock mono" aria-hidden="true">
+        <span>Mulhouse</span>
+        <span class="header-clock__sep">·</span>
+        <time id="header-time">--:--:--</time>
+      </p>
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="Langue">
+          <button type="button" class="lang-toggle__btn" data-lang="fr" aria-pressed="true">FR</button>
+          <span class="lang-toggle__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Passer au thème noir">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label" id="theme-label">Noir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="intro" class="sec sec--intro hero" aria-labelledby="intro-title">
+      <div class="hero__frame" aria-hidden="true">
+        <span class="hero__mark hero__mark--tl"></span>
+        <span class="hero__mark hero__mark--tr"></span>
+        <span class="hero__mark hero__mark--bl"></span>
+        <span class="hero__mark hero__mark--br"></span>
+      </div>
+
+      <figure class="hero__photo" id="hero-portrait">
+        <picture>
+          <source type="image/webp" srcset="assets/img/portrait/lincy-nyc-960.webp 960w, assets/img/portrait/lincy-nyc.webp 1500w" sizes="(max-width: 859px) 100vw, 64vw">
+          <img class="hero__img" id="hero-img" src="assets/img/portrait/lincy-nyc-960.jpg" width="1500" height="2000" alt="lincy de dos dans une rue de New York, la nuit" fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
+
+      <div class="wrap hero__inner">
+        <div class="hero__meta label" data-reveal="fade">
+          <p class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="intro.status">Stage · juil.–déc. 2027</span>
+          </p>
+          <p class="hero__meta-sep" aria-hidden="true">/</p>
+          <p data-i18n="intro.border">Mulhouse · FR / CH / DE</p>
+        </div>
+        <h1 id="intro-title" class="hero__title">Étudiant développeur en 1re année à Epitech Mulhouse. En recherche d’un stage de juillet à décembre 2027.</h1>
+        <p class="hero__sub muted" data-reveal="up" data-delay="320" data-i18n="intro.sub">Programme Grande École · 1re place CTF Rhinetech · français, espagnol, anglais, allemand.</p>
+        <div class="hero__actions" data-reveal="up" data-delay="420">
+          <button type="button" class="btn btn--primary" id="btn-open-cv" data-i18n="intro.ctaCv">Ouvrir le CV</button>
+          <button type="button" class="btn" id="btn-open-terminal" data-i18n="intro.ctaTerm">Terminal</button>
+          <button type="button" class="link-line hero__email mono" id="btn-copy-intro-email">leo.lincy-garcia@epitech.eu</button>
+        </div>
+      </div>
+
+      <div class="hero__ticker mono" aria-hidden="true">
+        <div class="hero__track" id="hero-track"></div>
+      </div>
+    </section>
+
+    <section id="projet" class="sec sec--projet" aria-labelledby="projet-label">
+      <div class="wrap sec-grid">
+        <aside class="sec-aside" data-reveal="fade">
+          <h2 id="projet-label" class="label" data-i18n="project.label">01 / Projet</h2>
+          <p class="label" data-i18n="project.statusMeta">En cours</p>
+        </aside>
+        <div class="project-wrap" id="project-root"></div>
+      </div>
+    </section>
+
+    <section id="parcours" class="sec sec--parcours" aria-labelledby="parcours-label">
+      <div class="wrap sec-grid">
+        <aside class="sec-aside" data-reveal="fade">
+          <h2 id="parcours-label" class="label" data-i18n="bg.label">02 / Parcours</h2>
+        </aside>
+        <div class="parcours-root" id="parcours-root" data-reveal="up"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="sec sec--contact" aria-labelledby="contact-label">
+      <div class="wrap sec-grid">
+        <aside class="sec-aside" data-reveal="fade">
+          <h2 id="contact-label" class="label" data-i18n="contact.label">03 / Contact</h2>
+        </aside>
+        <div class="contact-root" id="contact-root" data-reveal="up"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner mono label">
+      <span>© 2026 lincy</span>
+      <span>47.75°N 7.34°E · Mulhouse</span>
+    </div>
+  </footer>
+
+  <nav class="dock" data-section="dock" aria-label="Navigation"></nav>
+
+  <noscript>
+    <div class="noscript">
+      <p>lincy — étudiant développeur à Epitech Mulhouse. Stage recherché de juillet à décembre 2027.</p>
+      <p><a href="mailto:leo.lincy-garcia@epitech.eu">leo.lincy-garcia@epitech.eu</a> · <a href="assets/cv/cv-fr.pdf">CV (FR)</a> · <a href="assets/cv/cv-en.pdf">CV (EN)</a> · <a href="assets/cv/cv-de.pdf">CV (DE)</a></p>
+    </div>
+  </noscript>
+</body>
+</html>

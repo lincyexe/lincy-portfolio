@@ -1,0 +1,244 @@
+// Lincy v4 — single source of truth for bilingual copy & facts (DESIGN.md §6 only).
+// Privacy: no phone, no date of birth, no address. No link to the private PharmaLincy repository.
+
+export const PROFILE = {
+  handle: 'lincy',
+  email: 'leo.lincy-garcia@epitech.eu',
+  githubUrl: 'https://github.com/lincyexe',
+  githubLabel: 'github.com/lincyexe',
+  coords: '47.75°N 7.34°E',
+  city: 'Mulhouse',
+  timeZone: 'Europe/Paris',
+};
+
+export const UI = {
+  skip: { fr: 'Aller au contenu', en: 'Skip to content' },
+  pageTitle: {
+    fr: 'lincy — Étudiant développeur · Epitech',
+    en: 'lincy — Student developer · Epitech',
+  },
+  brandLabel: { fr: 'Retour en haut', en: 'Back to top' },
+  langSwitch: { fr: 'Changer de langue', en: 'Switch language' },
+  themeToDark: { fr: 'Noir', en: 'Dark' },
+  themeToLight: { fr: 'Blanc', en: 'Light' },
+  themeAriaToDark: { fr: 'Passer au thème noir', en: 'Switch to dark theme' },
+  themeAriaToLight: { fr: 'Passer au thème blanc', en: 'Switch to light theme' },
+  toastNow: { fr: 'maintenant', en: 'now' },
+  toastClose: { fr: 'Fermer la notification', en: 'Dismiss notification' },
+  toastRegion: { fr: 'Notifications', en: 'Notifications' },
+  copiedTitle: { fr: 'Email copié', en: 'Email copied' },
+  copyFailedTitle: { fr: 'Copie impossible', en: 'Copy unavailable' },
+};
+
+export const INTRO = {
+  status: { fr: 'Stage · juil.–déc. 2027', en: 'Internship · Jul–Dec 2027' },
+  border: { fr: 'Mulhouse · FR / CH / DE', en: 'Mulhouse · FR / CH / DE' },
+  headline: {
+    fr: 'Étudiant développeur en 1re année à Epitech Mulhouse. En recherche d’un stage de juillet à décembre 2027.',
+    en: 'First-year software engineering student at Epitech Mulhouse. Seeking an internship from July to December 2027.',
+  },
+  sub: {
+    fr: 'Programme Grande École · 1re place CTF Rhinetech · français, espagnol, anglais, allemand.',
+    en: 'Grande École Programme · 1st place Rhinetech CTF · French, Spanish, English, German.',
+  },
+  portraitAlt: { fr: 'lincy de dos dans une rue de New York, la nuit', en: 'lincy seen from behind on a New York street at night' },
+  ticker: ['C', 'Shell', 'Git', 'Makefile', 'CSFML', 'Criterion', 'Python', 'pandas', 'Three.js', 'D3', 'CTF Rhinetech #1', 'Epitech', 'Mulhouse', 'FR · CH · DE'],
+  ctaCv: { fr: 'Ouvrir le CV', en: 'Open résumé' },
+  ctaTerm: { fr: 'Terminal', en: 'Terminal' },
+  copyAria: {
+    fr: `Copier ${PROFILE.email}`,
+    en: `Copy ${PROFILE.email}`,
+  },
+};
+
+export const PROJECT = {
+  label: { fr: '01 / Projet', en: '01 / Project' },
+  statusMeta: { fr: 'En cours', en: 'In progress' },
+  title: 'PharmaLincy',
+  stage: { fr: 'Étape 2 / 6', en: 'Stage 2 / 6' },
+  summary: {
+    fr: 'Analyse de données de santé publiques autour de Cosentyx® et vitrine 3D interactive.',
+    en: 'Public health data analysis around Cosentyx® and an interactive 3D showcase.',
+  },
+  stackShort: 'Python · Three.js · D3',
+  stackLabel: { fr: 'Technologies', en: 'Tech stack' },
+  stageStep: 2,
+  stageTotal: 6,
+  windowTitle: { fr: 'PharmaLincy — vitrine 3D', en: 'PharmaLincy — 3D showcase' },
+  shotsLabel: { fr: 'Captures d’écran du site vitrine', en: 'Showcase site screenshots' },
+  shotAria: {
+    fr: 'Afficher la capture {n} sur {total} : {caption}',
+    en: 'Show screenshot {n} of {total}: {caption}',
+  },
+  autoPause: { fr: 'Mettre en pause le défilement des captures', en: 'Pause the screenshot slideshow' },
+  autoPlay: { fr: 'Reprendre le défilement des captures', en: 'Resume the screenshot slideshow' },
+  expandAria: {
+    fr: 'Afficher les détails de PharmaLincy',
+    en: 'Show PharmaLincy details',
+  },
+  collapseAria: {
+    fr: 'Masquer les détails de PharmaLincy',
+    en: 'Hide PharmaLincy details',
+  },
+  previewAlt: {
+    fr: 'Aperçu du site vitrine PharmaLincy',
+    en: 'Preview of the PharmaLincy showcase site',
+  },
+  shots: [
+    {
+      avif: 'assets/img/pharmalincy/frame-01-800.avif 800w, assets/img/pharmalincy/frame-01.avif 1280w',
+      webp: 'assets/img/pharmalincy/frame-01-800.webp 800w, assets/img/pharmalincy/frame-01.webp 1280w',
+      jpg: 'assets/img/pharmalincy/frame-01-1200.jpg',
+      alt: {
+        fr: 'PharmaLincy : fiole en verre 3D générée en code',
+        en: 'PharmaLincy: 3D glass vial generated in code',
+      },
+      caption: {
+        fr: 'Fiole en verre 3D générée en code',
+        en: '3D glass vial generated in code',
+      },
+    },
+    {
+      avif: 'assets/img/pharmalincy/frame-05-800.avif 800w, assets/img/pharmalincy/frame-05.avif 1280w',
+      webp: 'assets/img/pharmalincy/frame-05-800.webp 800w, assets/img/pharmalincy/frame-05.webp 1280w',
+      jpg: 'assets/img/pharmalincy/frame-05.webp',
+      alt: {
+        fr: 'PharmaLincy : scène moléculaire IL-17A en Three.js',
+        en: 'PharmaLincy: IL-17A molecular scene in Three.js',
+      },
+      caption: {
+        fr: 'Scène moléculaire IL-17A en Three.js',
+        en: 'IL-17A molecular scene in Three.js',
+      },
+    },
+    {
+      avif: 'assets/img/pharmalincy/frame-06-800.avif 800w, assets/img/pharmalincy/frame-06.avif 1280w',
+      webp: 'assets/img/pharmalincy/frame-06-800.webp 800w, assets/img/pharmalincy/frame-06.webp 1280w',
+      jpg: 'assets/img/pharmalincy/frame-06.webp',
+      alt: {
+        fr: 'PharmaLincy : graphique interactif des déclarations OpenFDA',
+        en: 'PharmaLincy: interactive chart of OpenFDA reports',
+      },
+      caption: {
+        fr: 'Graphique interactif des déclarations OpenFDA',
+        en: 'Interactive chart of OpenFDA reports',
+      },
+    },
+  ],
+  details: [
+    {
+      k: { fr: 'Sources', en: 'Sources' },
+      v: {
+        fr: 'OpenFDA, ClinicalTrials.gov et Open Medic — requêtes et analyse en Python et pandas.',
+        en: 'OpenFDA, ClinicalTrials.gov and Open Medic — querying and analysis with Python and pandas.',
+      },
+    },
+    {
+      k: { fr: 'Vitrine', en: 'Showcase' },
+      v: {
+        fr: 'Scène Three.js (tous les modèles 3D sont générés en code) et 7 graphiques interactifs en D3.',
+        en: 'Three.js scene (all 3D models generated in code) and 7 interactive D3 charts.',
+      },
+    },
+    {
+      k: { fr: 'Règle', en: 'Rule' },
+      v: {
+        fr: '« Séparer ce que les données montrent de ce qu’elles prouvent. »',
+        en: '“Separate what the data shows from what it proves.”',
+      },
+    },
+  ],
+  disclaimer: {
+    fr: 'Projet étudiant indépendant, non affilié à Novartis. Ceci n’est pas un conseil médical.',
+    en: 'Independent student project, not affiliated with Novartis. Not medical advice.',
+  },
+};
+
+export const PHOTOS_META = {
+  label: { fr: '02 / Photos', en: '02 / Photos' },
+  count: { fr: '10 clichés', en: '10 frames' },
+};
+
+export const BACKGROUND = {
+  label: { fr: '02 / Parcours', en: '02 / Background' },
+  rows: [
+    {
+      date: { fr: '2026 — …', en: '2026 — …' },
+      title: { fr: 'Epitech Mulhouse', en: 'Epitech Mulhouse' },
+      detail: {
+        fr: '1re année, Programme Grande École (depuis sept. 2026)',
+        en: '1st year, Grande École Programme (since Sep 2026)',
+      },
+    },
+    {
+      date: { fr: 'nov. 2026', en: 'Nov 2026' },
+      title: { fr: '1re place — CTF Rhinetech', en: '1st place — Rhinetech CTF' },
+      detail: {
+        fr: 'Compétition de cybersécurité, équipe de 3',
+        en: 'Cybersecurity competition, team of 3',
+      },
+    },
+    {
+      date: { fr: '2024 — 2025', en: '2024 — 2025' },
+      title: { fr: 'Kinésithérapie en Espagne', en: 'Physiotherapy in Spain' },
+      detail: {
+        fr: 'Une année d’études entièrement en espagnol',
+        en: 'One full academic year taught in Spanish',
+      },
+    },
+    {
+      date: { fr: '2024', en: '2024' },
+      title: { fr: 'Baccalauréat général', en: 'General baccalaureate' },
+      detail: {
+        fr: 'Spécialités mathématiques et anglais (LLCE)',
+        en: 'Majors in mathematics and English (LLCE)',
+      },
+    },
+  ],
+  cols: [
+    {
+      label: { fr: 'Outils d’école', en: 'School tools' },
+      text: {
+        fr: 'C, Shell Unix/Linux, Git, Makefile, CSFML, Criterion',
+        en: 'C, Unix/Linux Shell, Git, Makefile, CSFML, Criterion',
+      },
+    },
+    {
+      label: { fr: 'Jobs parallèles', en: 'Alongside studies' },
+      text: {
+        fr: 'Vendeur chez Foot Locker, plongeur à l’Hôtel Coquelicot, manutention en intérim',
+        en: 'Sales associate at Foot Locker, kitchen porter at Hôtel Coquelicot, temp warehouse work',
+      },
+    },
+    {
+      label: { fr: 'Langues', en: 'Languages' },
+      text: {
+        fr: 'Français & espagnol (natifs) · Anglais B2 · Allemand A2',
+        en: 'French & Spanish (native) · English B2 · German A2',
+      },
+    },
+  ],
+};
+
+export const CONTACT = {
+  label: { fr: '03 / Contact', en: '03 / Contact' },
+  lead: {
+    fr: 'Disponible pour un stage en programmation de juillet à décembre 2027.',
+    en: 'Available for a programming internship from July to December 2027.',
+  },
+  copy: { fr: 'Copier', en: 'Copy' },
+  copied: { fr: 'Copié', en: 'Copied' },
+  copyAria: {
+    fr: `Copier l’adresse ${PROFILE.email}`,
+    en: `Copy email address ${PROFILE.email}`,
+  },
+  write: { fr: 'Écrire un email ↗', en: 'Write an email ↗' },
+  github: { fr: 'GitHub ↗', en: 'GitHub ↗' },
+  cv: { fr: 'CV (FR / EN / DE)', en: 'Résumé (FR / EN / DE)' },
+  terminal: { fr: 'Terminal', en: 'Terminal' },
+};
+
+export const FOOTER = {
+  copy: '© 2026 lincy',
+  place: `${PROFILE.coords} · ${PROFILE.city}`,
+};

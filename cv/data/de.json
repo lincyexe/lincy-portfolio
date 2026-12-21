@@ -1,0 +1,115 @@
+{
+  "lang": "de",
+  "docTitle": "Lebenslauf Léo LINCY-GARCIA",
+  "name": "Léo LINCY-GARCIA",
+  "objective": [
+    "Student im ersten Jahr des Programme Grande École an der EPITECH",
+    "Suche Praktikum in der Programmierung für mein zweites Studienjahr (07/2027 – 12/2027)"
+  ],
+  "contact": {
+    "email": "leo.lincy-garcia@epitech.eu",
+    "location": "Illzach (Frankreich), nahe Basel",
+    "licence": "Führerschein B, eigenes Fahrzeug"
+  },
+  "sections": [
+    {
+      "title": "Ausbildung",
+      "entries": [
+        {
+          "head": "EPITECH | Programme Grande École (09/2026 – 08/2031)",
+          "sub": "Diplom „Expert en Technologies de l’Information“ (Master-Niveau, 5 Jahre)",
+          "text": "Aktuell im ersten Studienjahr, in Mulhouse.",
+          "bullets": [
+            "<b>Projekte im Studium:</b> C-Programmierung unter Unix, Git, Makefile, Grafikbibliothek CSFML, Unit-Tests mit Criterion."
+          ]
+        },
+        {
+          "head": "Studium der Physiotherapie – Spanien (2024 – 2025)",
+          "text": "Ein Studienjahr im Ausland, vollständig auf Spanisch."
+        },
+        {
+          "head": "Baccalauréat (französisches Abitur) – Lycée Albert Schweitzer, Mulhouse (2024)",
+          "text": "Schwerpunktfächer: Mathematik sowie Englisch (Sprache, Literatur und Kultur)."
+        }
+      ]
+    },
+    {
+      "title": "Kenntnisse",
+      "rows": [
+        {
+          "label": "Informatik",
+          "lines": [
+            "<b>Sprachen:</b> C, Python, JavaScript, HTML, CSS",
+            "<b>Werkzeuge:</b> Unix/Linux-Shell, Git, Makefile, pandas, CSFML, Criterion",
+            "<b>Büro:</b> Microsoft Office, Pix-Zertifizierung (digitale Kompetenzen)"
+          ]
+        },
+        {
+          "label": "Sprachen",
+          "lines": [
+            "Französisch und Spanisch: Muttersprache · Englisch: B2 · Deutsch: A2",
+            "<span class=\"note\">Niveaus gemäss Gemeinsamem Europäischem Referenzrahmen für Sprachen (GER).</span>"
+          ]
+        },
+        {
+          "label": "Persönlich",
+          "lines": [
+            "Sorgfalt, Selbstständigkeit, Teamfähigkeit, Pünktlichkeit, Belastbarkeit in Stosszeiten"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Berufserfahrung",
+      "entries": [
+        {
+          "title": "Spüler",
+          "org": "Hôtel Coquelicot",
+          "city": "Burnhaupt",
+          "dates": "seit 04/2026",
+          "text": "Arbeit im Küchenteam eines Hotel-Restaurants: Sorgfalt, Pünktlichkeit und Umgang mit Stosszeiten."
+        },
+        {
+          "title": "Verkäufer",
+          "org": "Foot Locker",
+          "city": "",
+          "dates": "05/2026 – 07/2026",
+          "text": "Kundenberatung und Verkauf in einem Sportgeschäft."
+        },
+        {
+          "title": "Lagermitarbeiter (Temporärarbeit)",
+          "org": "T&amp;T Foods",
+          "city": "",
+          "dates": "03/2026 – 04/2026",
+          "text": "Kommissionierung von Bestellungen, Ein- und Ausladen von Paketen."
+        }
+      ]
+    },
+    {
+      "title": "Auszeichnung",
+      "entries": [
+        {
+          "head": "1. Platz – CTF Rhinetech, Cybersicherheit (11/2026)",
+          "text": "Capture-The-Flag-Wettbewerb im Dreierteam gewonnen: Lösen von IT-Sicherheitsaufgaben unter Zeitdruck."
+        }
+      ]
+    },
+    {
+      "title": "Interessen",
+      "rows": [
+        {
+          "label": "Sport",
+          "lines": [
+            "Handball (Ausbildung zum Mannschaftsbegleiter, 2024), Basketball, Krafttraining"
+          ]
+        },
+        {
+          "label": "Weitere",
+          "lines": [
+            "Cybersicherheit (Capture-The-Flag-Wettbewerbe), Musik"
+          ]
+        }
+      ]
+    }
+  ]
+}

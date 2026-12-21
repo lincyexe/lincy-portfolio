@@ -1,0 +1,82 @@
+[
+  {
+    "src": "assets/photos/los-angeles.jpg",
+    "thumb": "assets/photos/los-angeles-thumb.jpg",
+    "caption_fr": "Los Angeles, au-dessus de Hollywood",
+    "caption_en": "Los Angeles, above Hollywood",
+    "width": 1500,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/universal-hollywood.jpg",
+    "thumb": "assets/photos/universal-hollywood-thumb.jpg",
+    "caption_fr": "Universal Studios Hollywood",
+    "caption_en": "Universal Studios Hollywood",
+    "width": 1500,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/la-nuit.jpg",
+    "thumb": "assets/photos/la-nuit-thumb.jpg",
+    "caption_fr": "Los Angeles, la nuit",
+    "caption_en": "Los Angeles at night",
+    "width": 1500,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/paris-2024.jpg",
+    "thumb": "assets/photos/paris-2024-thumb.jpg",
+    "caption_fr": "Jeux olympiques de Paris 2024 : basket",
+    "caption_en": "Paris 2024 Olympics: basketball",
+    "width": 1500,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/new-york-rue.jpg",
+    "thumb": "assets/photos/new-york-rue-thumb.jpg",
+    "caption_fr": "New York",
+    "caption_en": "New York",
+    "width": 1500,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/manhattan-skyline.jpg",
+    "thumb": "assets/photos/manhattan-skyline-thumb.jpg",
+    "caption_fr": "Vue sur Manhattan",
+    "caption_en": "View of Manhattan",
+    "width": 1125,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/times-square.jpg",
+    "thumb": "assets/photos/times-square-thumb.jpg",
+    "caption_fr": "Times Square, New York",
+    "caption_en": "Times Square, New York",
+    "width": 1500,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/central-park.jpg",
+    "thumb": "assets/photos/central-park-thumb.jpg",
+    "caption_fr": "Central Park, New York",
+    "caption_en": "Central Park, New York",
+    "width": 1125,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/tour-eiffel-nuit.jpg",
+    "thumb": "assets/photos/tour-eiffel-nuit-thumb.jpg",
+    "caption_fr": "Paris, la tour Eiffel de nuit",
+    "caption_en": "Paris, the Eiffel Tower at night",
+    "width": 1125,
+    "height": 2000
+  },
+  {
+    "src": "assets/photos/tour-eiffel.jpg",
+    "thumb": "assets/photos/tour-eiffel-thumb.jpg",
+    "caption_fr": "Tour Eiffel",
+    "caption_en": "Eiffel Tower",
+    "width": 1125,
+    "height": 2000
+  }
+]

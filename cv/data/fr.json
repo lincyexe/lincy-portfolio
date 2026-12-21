@@ -1,0 +1,115 @@
+{
+  "lang": "fr",
+  "docTitle": "CV Léo LINCY-GARCIA",
+  "name": "Léo LINCY-GARCIA",
+  "objective": [
+    "Étudiant en première année du Programme Grande École à EPITECH",
+    "Recherche stage en programmation pour ma deuxième année (juillet 2027 – décembre 2027)"
+  ],
+  "contact": {
+    "email": "leo.lincy-garcia@epitech.eu",
+    "location": "Illzach (68), près de Bâle",
+    "licence": "Permis B, véhiculé"
+  },
+  "sections": [
+    {
+      "title": "Formation",
+      "entries": [
+        {
+          "head": "EPITECH | Programme Grande École (septembre 2026 – août 2031)",
+          "sub": "Diplôme d’Expert en Technologies de l’Information (bac +5)",
+          "text": "Actuellement en première année, à Mulhouse.",
+          "bullets": [
+            "<b>Projets de la formation :</b> programmation en C sous Unix, Git, Makefile, bibliothèque graphique CSFML, tests unitaires avec Criterion."
+          ]
+        },
+        {
+          "head": "Études de kinésithérapie – Espagne (2024 – 2025)",
+          "text": "Une année d’études entièrement en espagnol."
+        },
+        {
+          "head": "Baccalauréat général – Lycée Albert Schweitzer, Mulhouse (2024)",
+          "text": "Spécialités mathématiques et langues, littératures et cultures étrangères (anglais)."
+        }
+      ]
+    },
+    {
+      "title": "Compétences",
+      "rows": [
+        {
+          "label": "Informatiques",
+          "lines": [
+            "<b>Langages :</b> C, Python, JavaScript, HTML, CSS",
+            "<b>Outils et bibliothèques :</b> shell Unix/Linux, Git, Makefile, pandas, CSFML, Criterion",
+            "<b>Bureautique :</b> Pack Office, certification Pix"
+          ]
+        },
+        {
+          "label": "Linguistiques",
+          "lines": [
+            "Français et espagnol : langues maternelles · Anglais : B2 · Allemand : A2",
+            "<span class=\"note\">Niveaux selon le cadre européen de référence pour les langues.</span>"
+          ]
+        },
+        {
+          "label": "Personnelles",
+          "lines": [
+            "Rigueur, autonomie, travail en équipe, ponctualité, gestion des rushs"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Expériences professionnelles",
+      "entries": [
+        {
+          "title": "Plongeur",
+          "org": "Hôtel Coquelicot",
+          "city": "Burnhaupt",
+          "dates": "depuis avril 2026",
+          "text": "Travail en brigade en hôtellerie-restauration : rigueur, ponctualité et gestion des rushs."
+        },
+        {
+          "title": "Vendeur",
+          "org": "Foot Locker",
+          "city": "",
+          "dates": "mai 2026 – juillet 2026",
+          "text": "Conseil et vente auprès des clients dans un magasin de sport."
+        },
+        {
+          "title": "Manutentionnaire (intérim)",
+          "org": "T&amp;T Foods",
+          "city": "",
+          "dates": "mars 2026 – avril 2026",
+          "text": "Préparation de commandes, chargement et déchargement de colis."
+        }
+      ]
+    },
+    {
+      "title": "Distinction",
+      "entries": [
+        {
+          "head": "1<sup>re</sup> place – CTF Rhinetech, cybersécurité (novembre 2026)",
+          "text": "Compétition de type Capture The Flag remportée en équipe de trois : résolution de défis de sécurité informatique sous contrainte de temps."
+        }
+      ]
+    },
+    {
+      "title": "Loisirs",
+      "rows": [
+        {
+          "label": "Sports",
+          "lines": [
+            "Handball (formation d’accompagnateur d’équipe, 2024), basket-ball, musculation"
+          ]
+        },
+        {
+          "label": "Autres",
+          "lines": [
+            "Cybersécurité (compétitions Capture The Flag), musique"
+          ]
+        }
+      ]
+    }
+  ]
+}

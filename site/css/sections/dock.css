@@ -1,0 +1,307 @@
+/* Floating macOS Dock navigation — v4 strict monochrome glass. */
+
+.dock {
+  --dock-base: 46px;
+  --dock-gap: 4px;
+  --dock-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  --dock-radius: 18px;
+  --dock-icon-shadow: drop-shadow(0 3px 5px rgba(0, 0, 0, .22));
+  --dock-icon-shadow-hover: drop-shadow(0 6px 11px rgba(0, 0, 0, .30));
+  /* Glass: tuned per theme so it reads over white, black and photographs */
+  --dock-bg: rgba(236, 236, 238, .64);
+  --dock-border: rgba(0, 0, 0, .16);
+  --dock-hi: rgba(255, 255, 255, .85);
+  --dock-shadow:
+    0 0 0 .5px rgba(0, 0, 0, .22),
+    0 1px 0 rgba(255, 255, 255, .4),
+    0 22px 44px -16px rgba(0, 0, 0, .42),
+    0 6px 14px -6px rgba(0, 0, 0, .22);
+  --dock-blur: saturate(190%) blur(26px) brightness(1.02);
+
+  position: fixed;
+  left: 50%;
+  bottom: var(--dock-bottom);
+  z-index: var(--z-dock);
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 620ms var(--ease-spring),
+    opacity 320ms var(--ease-out);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-theme="dark"] .dock {
+  --dock-icon-shadow: drop-shadow(0 4px 8px rgba(0, 0, 0, .42));
+  --dock-icon-shadow-hover: drop-shadow(0 8px 14px rgba(0, 0, 0, .55));
+  --dock-bg: rgba(30, 30, 30, .58);
+  --dock-border: rgba(255, 255, 255, .16);
+  --dock-hi: rgba(255, 255, 255, .14);
+  --dock-shadow:
+    0 0 0 .5px rgba(0, 0, 0, .8),
+    0 22px 46px -14px rgba(0, 0, 0, .85),
+    0 6px 16px -6px rgba(0, 0, 0, .6);
+  --dock-blur: saturate(170%) blur(26px) brightness(.9);
+}
+
+/* Hidden while the hero is in view (still focusable: focusing it reveals it). */
+.dock.is-hero-hidden {
+  transform: translate3d(-50%, calc(100% + 26px + env(safe-area-inset-bottom, 0px)), 0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 320ms var(--ease-out),
+    opacity 220ms var(--ease-out);
+}
+
+.dock__tray {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--dock-gap);
+  padding: 6px 10px 10px;
+  border-radius: var(--dock-radius);
+  background: var(--dock-bg);
+  backdrop-filter: var(--dock-blur);
+  -webkit-backdrop-filter: var(--dock-blur);
+  border: 1px solid var(--dock-border);
+  box-shadow: var(--dock-shadow), inset 0 1px 0 var(--dock-hi);
+}
+
+.dock__item {
+  --s: 1;
+  --lift: 0px;
+
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: calc(var(--dock-base) * var(--s));
+  height: var(--dock-base);
+  border-radius: 11px;
+  outline: none;
+  cursor: pointer;
+}
+
+.dock__item:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.dock__icon-wrap {
+  position: relative;
+  display: block;
+  width: calc(var(--dock-base) * var(--s));
+  height: calc(var(--dock-base) * var(--s));
+  flex: 0 0 auto;
+  transform: translate3d(0, var(--lift), 0);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+/* Monochrome at rest → full color on hover, focus, active section, or open window */
+.dock__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  filter: grayscale(1) contrast(1.08) opacity(.9) var(--dock-icon-shadow);
+  transition: filter var(--dur-1) var(--ease-out);
+}
+
+.dock__item.is-active .dock__icon,
+.dock__item.is-open .dock__icon,
+.dock__item:focus-visible .dock__icon {
+  filter: grayscale(0) contrast(1) opacity(1) var(--dock-icon-shadow-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock__item:hover .dock__icon,
+  .dock__item.is-hovered .dock__icon {
+    filter: grayscale(0) contrast(1) opacity(1) var(--dock-icon-shadow-hover);
+  }
+}
+
+.dock__item:active .dock__icon {
+  filter: grayscale(0) contrast(1) brightness(.94) opacity(1) var(--dock-icon-shadow);
+}
+
+/* Subtle macOS spring bounce on click */
+.dock__item.is-bouncing .dock__icon {
+  animation: dock-bounce 520ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes dock-bounce {
+  0%   { transform: translate3d(0, 0, 0) scaleY(1); }
+  22%  { transform: translate3d(0, -13px, 0) scaleY(1.03); }
+  48%  { transform: translate3d(0, 1px, 0) scaleY(.97); }
+  68%  { transform: translate3d(0, -5px, 0) scaleY(1.01); }
+  85%  { transform: translate3d(0, 0, 0) scaleY(.995); }
+  100% { transform: translate3d(0, 0, 0) scaleY(1); }
+}
+
+/* Crisp monochrome tooltip above icon */
+.dock__tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--dock-base) * var(--s) - var(--lift) + 9px);
+  transform: translate3d(-50%, 4px, 0) scale(.94);
+  padding: 4px 10px;
+  border-radius: var(--r-xs);
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+  box-shadow: var(--shadow-1);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.dock__tip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--fg);
+  border-bottom-right-radius: 1.5px;
+  transform: translateX(-50%) rotate(45deg);
+  clip-path: polygon(82% 0, 100% 0, 100% 100%, 0 100%, 0 82%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock__item:hover .dock__tip,
+  .dock__item.is-hovered .dock__tip {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+.dock__item:focus-visible .dock__tip {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+/* Monochrome indicator dot beneath active sections & open/minimized windows */
+.dock__dot {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--fg);
+  opacity: 0;
+  transform: translateX(-50%) scale(0);
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 320ms var(--ease-spring);
+}
+
+.dock__item.is-active .dock__dot,
+.dock__item.is-open .dock__dot {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.dock__item.is-minimized .dock__dot {
+  opacity: .38;
+  transform: translateX(-50%) scale(.88);
+}
+
+/* Thin hairline separator before Mail */
+.dock__sep {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 1px;
+  height: 28px;
+  margin-inline: 5px;
+  background: var(--line-2);
+  pointer-events: none;
+}
+
+/* Compact bar for mobile, tablet (< 900px), and coarse/touch pointers */
+@media (max-width: 899px), (hover: none), (pointer: coarse) {
+  .dock {
+    --dock-base: 40px;
+    --dock-gap: 4px;
+    --dock-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    --dock-radius: 16px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .dock__tray {
+    padding: 6px 9px 10px;
+  }
+
+  .dock__item {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .dock__dot {
+    bottom: -6px;
+    width: 3.5px;
+    height: 3.5px;
+  }
+
+  .dock__sep {
+    height: 24px;
+    margin-inline: 4px;
+  }
+}
+
+/* Ultra-narrow screens (<= 380px) */
+@media (max-width: 380px) {
+  .dock {
+    --dock-gap: 2px;
+  }
+
+  .dock__tray {
+    padding: 6px 7px 10px;
+  }
+
+  .dock__sep {
+    margin-inline: 3px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock.is-hero-hidden,
+  .dock__tip,
+  .dock__dot,
+  .dock__icon {
+    transition-duration: .01ms !important;
+  }
+
+  .dock__item.is-bouncing .dock__icon {
+    animation: none;
+  }
+
+  /* Reduced motion: fade only, no slide */
+  .dock.is-hero-hidden {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .dock__item:hover .dock__tip,
+  .dock__item:focus-visible .dock__tip {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}

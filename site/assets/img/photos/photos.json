@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "los-angeles",
+    "w": 1500,
+    "h": 2000,
+    "alt_fr": "Los Angeles, au-dessus de Hollywood",
+    "alt_en": "Los Angeles, above Hollywood",
+    "sources": {
+      "avif": "assets/img/photos/los-angeles-640.avif 640w, assets/img/photos/los-angeles-1280.avif 1280w, assets/img/photos/los-angeles-1500.avif 1500w",
+      "webp": "assets/img/photos/los-angeles-640.webp 640w, assets/img/photos/los-angeles-1280.webp 1280w, assets/img/photos/los-angeles-1500.webp 1500w",
+      "jpg": "assets/img/photos/los-angeles-1280.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBQCdASoYACAAPtFeqE+oJKOmqAgBABoJQBgbsZpHR8+fsegm5spAUXRaUJPsknQeOAD+9iu37u3GVAEqqMNuJ/JvWls79aGUW++Uy9ltT2HMVjEKxxBI00vtFy/ckflAi3zKPP8dWobhn0Zo9yVIStR8QoFK0xkpGNOwJFQ71LQuanwXgxVKxZamO8RQX9MTzHxwS38iw8hy9SIlD4MgcFy+tduZYG7PV229JhkY24CBQAA=",
+    "color": "#8d9194"
+  },
+  {
+    "slug": "universal-hollywood",
+    "w": 1500,
+    "h": 2000,
+    "alt_fr": "Universal Studios Hollywood",
+    "alt_en": "Universal Studios Hollywood",
+    "sources": {
+      "avif": "assets/img/photos/universal-hollywood-640.avif 640w, assets/img/photos/universal-hollywood-1280.avif 1280w, assets/img/photos/universal-hollywood-1500.avif 1500w",
+      "webp": "assets/img/photos/universal-hollywood-640.webp 640w, assets/img/photos/universal-hollywood-1280.webp 1280w, assets/img/photos/universal-hollywood-1500.webp 1500w",
+      "jpg": "assets/img/photos/universal-hollywood-1280.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAACwBQCdASoYACAAPtFWoUwoJKMiMBgMAQAaCWwArDM0Ok0idBGjt7plBdT+7MFkKrn8HMd9PjgA/ruQQXRtNhSKUKfL+I6n6KQQbFxlJJAacMKbKgVKN7xJQto4h4Tt/uDlsEeArBOCRymaw3+K7HTirGmTRYPlTKPfxi9Y2aOv7puxLdtJUqVRHOgktxzp915seeOMzvgJ2gdrORQXy2PN2YV+6y04em0TiaxnAbqenlsEhXkK+XdM0bzV9bfTOPwALPdbn7Fh8de7cbL1qTNkzHg91XaRoRUnNYdz5kXrxjcu1URV2x+PML7gAA==",
+    "color": "#657188"
+  },
+  {
+    "slug": "la-nuit",
+    "w": 1500,
+    "h": 2000,
+    "alt_fr": "Los Angeles, la nuit",
+    "alt_en": "Los Angeles at night",
+    "sources": {
+      "avif": "assets/img/photos/la-nuit-640.avif 640w, assets/img/photos/la-nuit-1280.avif 1280w, assets/img/photos/la-nuit-1500.avif 1500w",
+      "webp": "assets/img/photos/la-nuit-640.webp 640w, assets/img/photos/la-nuit-1280.webp 1280w, assets/img/photos/la-nuit-1500.webp 1500w",
+      "jpg": "assets/img/photos/la-nuit-1280.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAAAQBgCdASoYACAAPtFao00oJSMiKA1RABoJZgDGgAgR7PvSh75rHMRU3WRcC/vLW6DIZIu7ziXRKoAA/vvcD4euwmSPfpHZq9o8R6QTxZ10MrmOPUvx7bZ9lxaRB9eh/U7JoDvonZh0oFBjf1CYgk0pVNnCqHXs6aRCXIf1VHHkXYI+bC0bKCQmEW05zfbjpR8Ug1GBs21goU+/6hqYqNPMsaVP9y4K1rFtSbmzKi9+GLP/AwLreRO1dTAaAadE77jEVLoqJH1xtq0PJZ9FojaJwWfG0Aw7jJa3YAAA",
+    "color": "#40362f"
+  },
+  {
+    "slug": "paris-2024",
+    "w": 1500,
+    "h": 2000,
+    "alt_fr": "Jeux olympiques de Paris 2024 : basket",
+    "alt_en": "Paris 2024 Olympics: basketball",
+    "sources": {
+      "avif": "assets/img/photos/paris-2024-640.avif 640w, assets/img/photos/paris-2024-1280.avif 1280w, assets/img/photos/paris-2024-1500.avif 1500w",
+      "webp": "assets/img/photos/paris-2024-640.webp 640w, assets/img/photos/paris-2024-1280.webp 1280w, assets/img/photos/paris-2024-1500.webp 1500w",
+      "jpg": "assets/img/photos/paris-2024-1280.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRkoBAABXRUJQVlA4ID4BAACQBwCdASoYACAAPtFYpU0oJSOiMBgIAQAaCWQAsR7iN8igc/+eAMoHgZVMdUyHUQQtwDbYdUInA0a+cp5cimn5istrU6AA/vR+Ke+svrDpHnAiFGogLRgm6E3Zb2udxwo+8QL/Hd1pXrASiAAE5bKtZQhq7ozb3MQ904TRQG+MqjGU0a8XjegDqP+pInXsU19B5Aj026C+Zy8jUoJANWwabaHxBBW8mEVGQPHuX9QM9w5kR9tmgYqEgnvB/+ZTHGtA0MGRMX37jRmEtAIccMH8tJj2KfvaKlQ7gtjNNB1CUNeadzhLFnbgX7C89eLOd9d4gv2mctkKeAeU+kR5XYWu9cmbO3cRwcNFS68j/zb4bccRPsNDhBt3d/4clWXh6/ibswHK4qbfOcXpKdSBeyNJylnmF9vUocQate8AAAA=",
+    "color": "#676964"
+  },
+  {
+    "slug": "new-york-rue",
+    "w": 1500,
+    "h": 2000,
+    "alt_fr": "New York",
+    "alt_en": "New York",
+    "sources": {
+      "avif": "assets/img/photos/new-york-rue-640.avif 640w, assets/img/photos/new-york-rue-1280.avif 1280w, assets/img/photos/new-york-rue-1500.avif 1500w",
+      "webp": "assets/img/photos/new-york-rue-640.webp 640w, assets/img/photos/new-york-rue-1280.webp 1280w, assets/img/photos/new-york-rue-1500.webp 1500w",
+      "jpg": "assets/img/photos/new-york-rue-1280.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAABwBQCdASoYACAAPtFWpk2oJCOiMBgIAQAaCWkAA+YAvSknm/890GrJZOa5PyY75Hy5jV0AAP7MaLzky9Hn2dut9rb2TJocjwVmm7WuH0hy7X8epE/EHUbZjyvXin1qnLmcVA5aXt56av6/2cVMETbBWMQa8TEhspVq/v1O8OQQp/Tjf59o/hgTY/Kb+drg795+wKA6oabLiwcvWjP3ixcqyK1JhAeHvsNVFp1FY5brX5qlVS/7eNzIOnsHv4inJD9PO7KmtWRQyq1vV5ak/raDq6ZsdJEjEFsf5+tebLaE85bGAEvOvqLHQhwqc3dk/P6EpvHfE6N56UMrnTHV7i1eAAA=",
+    "color": "#5b5b5b"
+  },
+  {
+    "slug": "manhattan-skyline",
+    "w": 1125,
+    "h": 2000,
+    "alt_fr": "Vue sur Manhattan",
+    "alt_en": "View of Manhattan",
+    "sources": {
+      "avif": "assets/img/photos/manhattan-skyline-640.avif 640w, assets/img/photos/manhattan-skyline-1125.avif 1125w",
+      "webp": "assets/img/photos/manhattan-skyline-640.webp 640w, assets/img/photos/manhattan-skyline-1125.webp 1125w",
+      "jpg": "assets/img/photos/manhattan-skyline-1125.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAACwBgCdASoYACsAPtFep0+oJKMiJWsxABoJZwDL4twHtwVbBf8EZg5pRxXxGOeLQNp/FvdYD2mzCFRTHXpwAAD5FGxY3Q+BjuxFvS9nDXm+BQK0PDY0dj4XYQulcKCbDzUW4cbhMknd14BzUWj7NORdR6IG3LxPCLNblfoplyIq6sN19CM6iyfHYTbJ4oiS6xk84y0aP6IPVF0t6/pC+9nYbMR8MHXuaZ7x9eOmC7xvgbrzdJ98D3Tv7q96rG09S9UzcRkUhhBBip7ffQXcS0ZvzRY/8WO7WBbsRPfZWEuDVoFI9XI1sdUVwhIABZ0NtHc2zp8HWwyKKhRYD5FS8b8uPsZkgATUYMXwdj6lZYjmVHLsa86FRxmb3ckeiUQWEFmqYQAA",
+    "color": "#7f8082"
+  },
+  {
+    "slug": "times-square",
+    "w": 1500,
+    "h": 2000,
+    "alt_fr": "Times Square, New York",
+    "alt_en": "Times Square, New York",
+    "sources": {
+      "avif": "assets/img/photos/times-square-640.avif 640w, assets/img/photos/times-square-1280.avif 1280w, assets/img/photos/times-square-1500.avif 1500w",
+      "webp": "assets/img/photos/times-square-640.webp 640w, assets/img/photos/times-square-1280.webp 1280w, assets/img/photos/times-square-1500.webp 1500w",
+      "jpg": "assets/img/photos/times-square-1280.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRlABAABXRUJQVlA4IEQBAAAwBwCdASoYACAAPtFUpU2oJCOiMBgIAQAaCWQAsRvB1gNs6xgO8Ds+LRWBglA9O0Fr0mX9Wc9dr7KpPA70Y1FJkQAA/m0BWichisSdnYOV0bTv4HFZFsmiOYviNnht2xDhr/xI+KYTusISOttFdS41+MphmeA2qJWf0T7o8zHYsIQOYDGth2xjnkhB8IAmwVi6HCOeS3+ZU2gqHyvVeivXIpkJGf1gOoHYbvCKbNIavJCWw77lQWIi0t3QE5i/g5agk+KLvRQ1rMz0349H7r7/7/64yMfwItb3dU7ErVNX+fj1U57EU60M3K0RaON3dbscCxUZq95CacLOjiRg0XxHtlwyrVL0ttHKZfIjLjA6yLFvbjpene8MTluBGZjzDCjapIDUo5OacoYWXFFC9F4f/mCFH1YSeGNyXndv5Uv1mVEAAAA=",
+    "color": "#665e71"
+  },
+  {
+    "slug": "central-park",
+    "w": 1125,
+    "h": 2000,
+    "alt_fr": "Central Park, New York",
+    "alt_en": "Central Park, New York",
+    "sources": {
+      "avif": "assets/img/photos/central-park-640.avif 640w, assets/img/photos/central-park-1125.avif 1125w",
+      "webp": "assets/img/photos/central-park-640.webp 640w, assets/img/photos/central-park-1125.webp 1125w",
+      "jpg": "assets/img/photos/central-park-1125.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABQBQCdASoYACsAPtFao04oJSMpKrgMASAaCWIAvkhFSk/vED82tBz2/bUBsEpPVoUX9IAA/o7n2OrPUU/yS+Tv4+j39etLedoF1VG6ppe/CpXlNFNquqvroQPiJztlN2C9zKrs6T/SRcnUv97g/SHTCLSy68FTz7v2anBcR/NlUTZUjtexwtdBO2WhTl41u4BENGmigpwgCkNQN1VR5I8v+cHK3fDRVV97EDdoA3xtO1AA",
+    "color": "#577384"
+  },
+  {
+    "slug": "tour-eiffel-nuit",
+    "w": 1125,
+    "h": 2000,
+    "alt_fr": "Paris, la tour Eiffel de nuit",
+    "alt_en": "Paris, the Eiffel Tower at night",
+    "sources": {
+      "avif": "assets/img/photos/tour-eiffel-nuit-640.avif 640w, assets/img/photos/tour-eiffel-nuit-1125.avif 1125w",
+      "webp": "assets/img/photos/tour-eiffel-nuit-640.webp 640w, assets/img/photos/tour-eiffel-nuit-1125.webp 1125w",
+      "jpg": "assets/img/photos/tour-eiffel-nuit-1125.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAAAwBgCdASoYACsAPtFgq0+oJSQiJWmZABoJQBe6MZ9MZ3FW/fb/CcS25at9QRZxNRnyyw6W5VDyinAAAP78qIq/1CDE/QHEflbk9CJakMOl07DFhFZzjmnhaaAqJgjB/mXL0LiZSy3k1Nl7JNDc8ZWD7GVG+5kOeeTHPMIA5NLjK+V6h1oedrdUefFvgEzPAF0IZ3fL4fdyUEMsj5ecNw98Mx+1ce6YwTzbUvezgvqd6oGlRLQZ2f2AG9zo6FfvSXzA9id/YgiA/TbfyRJKGeCVHZzo/4MZh+875XdGqIb7h55hpuN2FTYx4AA=",
+    "color": "#362d2c"
+  },
+  {
+    "slug": "tour-eiffel",
+    "w": 1125,
+    "h": 2000,
+    "alt_fr": "Tour Eiffel",
+    "alt_en": "Eiffel Tower",
+    "sources": {
+      "avif": "assets/img/photos/tour-eiffel-640.avif 640w, assets/img/photos/tour-eiffel-1125.avif 1125w",
+      "webp": "assets/img/photos/tour-eiffel-640.webp 640w, assets/img/photos/tour-eiffel-1125.webp 1125w",
+      "jpg": "assets/img/photos/tour-eiffel-1125.jpg"
+    },
+    "lqip": "data:image/webp;base64,UklGRhgBAABXRUJQVlA4IAwBAADwBgCdASoYACsAPtFYpU8oJKMiKrgKAQAaCUAY/LGeFm1zGerxHSVzXiLj4/bWTtpoX+/rWxp+m6d7bARi8NPYAP792r/z7QNvj5h/719j0a4C5zdcFa4SSxUgYe9GrjGE2nZt1nxxgUzicqZGcAQ7Ad3MMNl+6RSLKqNEM/jfkfU+/lkzejjjiGOJmGAV6veFdamwr2gPWkSkE8nFAQ+7FRhze+4AE40A/54tXh4Md0EnJJKRqTRp6yFyEEgCxHQ/GcW9nwI7xbL8LwLltnbSkagUxnwMoK9J48poD0W/JMFxtZy8pkEW0QkUAiQ6g59k1UnjmPWZgPzNOowsroVPzR0yAHIDC9QRAAAA",
+    "color": "#231f16"
+  }
+]

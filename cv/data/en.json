@@ -1,0 +1,115 @@
+{
+  "lang": "en",
+  "docTitle": "CV Léo LINCY-GARCIA",
+  "name": "Léo LINCY-GARCIA",
+  "objective": [
+    "First-year student in the Programme Grande École at EPITECH",
+    "Seeking a programming internship for my second year (July 2027 – December 2027)"
+  ],
+  "contact": {
+    "email": "leo.lincy-garcia@epitech.eu",
+    "location": "Illzach (68), near Basel",
+    "licence": "Driving licence B, own vehicle"
+  },
+  "sections": [
+    {
+      "title": "Education",
+      "entries": [
+        {
+          "head": "EPITECH | Programme Grande École (September 2026 – August 2031)",
+          "sub": "Diploma of Expert in Information Technology (master’s level, 5 years)",
+          "text": "Currently in first year, in Mulhouse.",
+          "bullets": [
+            "<b>Course projects:</b> C programming under Unix, Git, Makefile, CSFML graphics library, unit tests with Criterion."
+          ]
+        },
+        {
+          "head": "Physiotherapy studies – Spain (2024 – 2025)",
+          "text": "One year of study abroad, entirely in Spanish."
+        },
+        {
+          "head": "Baccalauréat (French high-school diploma) – Lycée Albert Schweitzer, Mulhouse (2024)",
+          "text": "Majors: mathematics, and English language, literature and culture."
+        }
+      ]
+    },
+    {
+      "title": "Skills",
+      "rows": [
+        {
+          "label": "Computing",
+          "lines": [
+            "<b>Languages:</b> C, Python, JavaScript, HTML, CSS",
+            "<b>Tools and libraries:</b> Unix/Linux shell, Git, Makefile, pandas, CSFML, Criterion",
+            "<b>Office:</b> Microsoft Office, Pix certification (French digital skills)"
+          ]
+        },
+        {
+          "label": "Languages",
+          "lines": [
+            "French and Spanish: native · English: B2 · German: A2",
+            "<span class=\"note\">Levels according to the Common European Framework of Reference for Languages.</span>"
+          ]
+        },
+        {
+          "label": "Personal",
+          "lines": [
+            "Rigour, autonomy, teamwork, punctuality, handling busy periods"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Work experience",
+      "entries": [
+        {
+          "title": "Dishwasher",
+          "org": "Hôtel Coquelicot",
+          "city": "Burnhaupt",
+          "dates": "since April 2026",
+          "text": "Kitchen-team work in a hotel and restaurant: rigour, punctuality and handling busy service periods."
+        },
+        {
+          "title": "Sales associate",
+          "org": "Foot Locker",
+          "city": "",
+          "dates": "May 2026 – July 2026",
+          "text": "Advising and selling to customers in a sportswear store."
+        },
+        {
+          "title": "Warehouse operative (temp agency)",
+          "org": "T&amp;T Foods",
+          "city": "",
+          "dates": "March 2026 – April 2026",
+          "text": "Order picking, loading and unloading of parcels."
+        }
+      ]
+    },
+    {
+      "title": "Distinction",
+      "entries": [
+        {
+          "head": "1st place – CTF Rhinetech, cybersecurity (November 2026)",
+          "text": "Capture The Flag competition won as a team of three: solving computer-security challenges under time pressure."
+        }
+      ]
+    },
+    {
+      "title": "Interests",
+      "rows": [
+        {
+          "label": "Sports",
+          "lines": [
+            "Handball (team assistant coach training, 2024), basketball, weight training"
+          ]
+        },
+        {
+          "label": "Other",
+          "lines": [
+            "Cybersecurity (Capture The Flag competitions), music"
+          ]
+        }
+      ]
+    }
+  ]
+}

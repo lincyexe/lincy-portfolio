@@ -1,0 +1,19 @@
+node_modules/
+cv/build/
+# Jamais de données privées dans le dépôt
+private.json
+*.private.*
+**/private/
+.env
+.DS_Store
+
+# Captures de revue (locales)
+.review/
+
+# Notes de travail internes (restent en local)
+BRIEF.md
+DESIGN.md
+AGENTS-COMMON.md
+
+# Cloudflare / outils
+.wrangler/

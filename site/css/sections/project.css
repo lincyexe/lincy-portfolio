@@ -1,0 +1,346 @@
+/* Lincy — 01 / Projet: PharmaLincy showcase. Owned by the PROJET agent.
+   Browser window (grayscale at rest → colour on hover/focus/tap) + compact fact sheet. */
+
+.pl {
+  --pl-dur: 5200ms;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+@media (min-width: 1040px) {
+  .pl {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: clamp(32px, 3.4vw, 48px);
+  }
+}
+
+/* ---------- Window ---------- */
+.pl-media { min-width: 0; }
+@media (max-width: 1039px) {
+  .pl-media { max-width: 640px; }
+}
+
+.pl-win {
+  position: relative;
+  border-radius: var(--r-sm);
+  background: var(--bg-1);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-1);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    box-shadow var(--dur-2) var(--ease-out),
+    opacity var(--dur-3) var(--ease-out) var(--d, 0ms),
+    transform var(--dur-3) var(--ease-out) var(--d, 0ms);
+}
+.pl-win.is-in { transition-delay: 0ms; }
+
+.pl-win__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding-inline: 12px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-2) 55%, var(--bg-1));
+}
+.pl-win__dots {
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pl-win__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fg-3);
+  opacity: .38;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.pl-win__title {
+  max-width: calc(100% - 120px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: .02em;
+  color: var(--fg-3);
+}
+
+.pl-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0B0B0B;
+}
+.pl-stage {
+  --mx: 0px;
+  --my: 0px;
+  position: absolute;
+  inset: 0 -10px -8px;
+  translate: var(--mx) var(--my);
+  transition: translate var(--dur-4) var(--ease-out);
+}
+.pl-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.025);
+  transform-origin: 50% 0;
+  transition:
+    opacity var(--dur-4) var(--ease-out),
+    transform 1400ms var(--ease-out);
+}
+.pl-shot.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.pl-shot picture,
+.pl-shot img {
+  width: 100%;
+  height: 100%;
+}
+.pl-shot img {
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: grayscale(1) contrast(1.05) brightness(1.04);
+  transition: filter var(--dur-3) var(--ease-out);
+}
+
+/* Colour on interaction: hover (mouse), keyboard focus inside, or a tap on touch screens */
+.pl:focus-within .pl-shot img,
+.pl.is-touched .pl-shot img {
+  filter: none;
+}
+.pl:focus-within .pl-win__dots i,
+.pl.is-touched .pl-win__dots i { opacity: .7; }
+
+@media (hover: hover) and (pointer: fine) {
+  .pl:hover .pl-shot img { filter: none; }
+  .pl:hover .pl-win__dots i { opacity: .7; }
+  .pl-win.is-in:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-preview);
+    transition-duration: var(--dur-2), var(--dur-3), var(--dur-3);
+  }
+}
+
+/* ---------- Controls: 01 02 03 · caption · pause ---------- */
+.pl-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+  padding-top: 6px;
+}
+.pl-tabs {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  margin-left: -6px;
+}
+.pl-tab {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 34px;
+  padding: 4px 6px;
+  border-radius: var(--r-xs);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--fg-3);
+  transition: color var(--dur-1) var(--ease-out);
+}
+.pl-tab:hover,
+.pl-tab.is-active { color: var(--fg); }
+.pl-tab:focus-visible { outline-offset: 0; }
+.pl-tab__bar {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line-2);
+}
+.pl-tab__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+.pl-tab.is-active .pl-tab__bar::after { transform: scaleX(1); }
+.pl.is-auto .pl-tab.is-active .pl-tab__bar::after {
+  transform: scaleX(0);
+  transition: none;
+  animation: pl-fill var(--pl-dur) linear forwards;
+}
+.pl.is-auto.is-held .pl-tab.is-active .pl-tab__bar::after { animation-play-state: paused; }
+@keyframes pl-fill {
+  to { transform: scaleX(1); }
+}
+
+.pl-caption {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--fg-3);
+}
+
+.pl-pause {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: -6px;
+  border-radius: 50%;
+  color: var(--fg-3);
+  transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+}
+.pl-pause[hidden] { display: none; }
+.pl-pause:hover { color: var(--fg); background: var(--bg-1); }
+.pl-pause__icon {
+  position: relative;
+  width: 8px;
+  height: 9px;
+  /* pause: two bars */
+  border-inline: 2px solid currentColor;
+}
+.pl-pause.is-paused .pl-pause__icon {
+  /* play: triangle */
+  width: 0;
+  height: 0;
+  border-inline: 0;
+  border-left: 8px solid currentColor;
+  border-block: 5px solid transparent;
+  margin-left: 2px;
+}
+
+/* ---------- Text ---------- */
+.pl-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pl-title {
+  font-size: clamp(26px, 2.3vw, 32px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  margin-top: -3px;
+}
+.pl-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pl-meter {
+  display: inline-grid;
+  grid-template-columns: repeat(6, 14px);
+  gap: 3px;
+}
+.pl-meter i {
+  height: 3px;
+  border-radius: 1px;
+  background: var(--line-2);
+}
+.pl-meter i.is-on { background: var(--fg); }
+.pl-stage-meta .label { color: var(--fg-2); }
+
+.pl-summary {
+  margin-top: 16px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.pl-stack {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: var(--fg);
+}
+
+.pl-facts {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.pl-fact {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.pl-fact dt { padding-top: 2px; }
+.pl-fact dd {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.pl-fact--rule dd { color: var(--fg); }
+
+.pl-disclaimer {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+
+/* Tablet stacked: text gets two columns to stay short */
+@media (min-width: 700px) and (max-width: 1039px) {
+  .pl-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  .pl-text > * { grid-column: 1; }
+  .pl-text > :nth-child(5),
+  .pl-text > :nth-child(6) { grid-column: 2; }
+  .pl-text > :nth-child(5) { grid-row: 1 / span 4; }
+  .pl-text > :nth-child(5) .pl-facts { margin-top: 0; }
+  .pl-text > :nth-child(6) { grid-row: 5; }
+}
+
+@media (max-width: 479px) {
+  .pl { gap: 22px; }
+  .pl-win__title { font-size: 10.5px; max-width: calc(100% - 96px); }
+  .pl-caption {
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .pl-controls { gap: 10px; }
+  .pl-fact { grid-template-columns: 68px minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-stage { translate: none; transition: none; }
+  .pl-shot { transform: none; }
+  .pl.is-auto .pl-tab.is-active .pl-tab__bar::after { animation: none; transform: scaleX(1); }
+}

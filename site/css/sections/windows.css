@@ -1,0 +1,308 @@
+/* Floating macOS-style window manager (adaptive light/dark monochrome glass). */
+
+.win-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-window);
+  pointer-events: none;
+}
+
+.win-scrim {
+  display: none;
+}
+
+/* ---------- Window frame ---------- */
+.win {
+  --win-x: 120px;
+  --win-y: 80px;
+  --win-w: 640px;
+  --win-h: 440px;
+  --win-mx: 0px;
+  --win-my: 120px;
+  --win-z: 1;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--win-z);
+  display: flex;
+  flex-direction: column;
+  width: var(--win-w);
+  height: var(--win-h);
+  max-width: calc(100vw - 16px);
+  max-height: calc(100svh - var(--header-h) - 16px);
+  border-radius: 12px;
+  overflow: hidden;
+  pointer-events: auto;
+
+  background: var(--surface-window);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow-window);
+  color: var(--fg);
+
+  opacity: 0;
+  transform: translate3d(var(--win-x), var(--win-y), 0) scale(.94) translateY(14px);
+  transform-origin: 50% 50%;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    width 280ms var(--ease-out),
+    height 280ms var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.win[hidden] {
+  display: none;
+}
+
+.win.is-open {
+  opacity: 1;
+  transform: translate3d(var(--win-x), var(--win-y), 0) scale(1) translateY(0);
+}
+
+.win.is-closing {
+  opacity: 0;
+  transform: translate3d(var(--win-x), var(--win-y), 0) scale(.95) translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.win.is-minimizing {
+  opacity: 0;
+  transform: translate3d(calc(var(--win-x) + var(--win-mx)), calc(var(--win-y) + var(--win-my)), 0) scale(.22);
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--ease-in-out),
+    transform 260ms var(--ease-in-out);
+}
+
+.win.is-dragging {
+  transition: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+
+.win:not(.is-focused) .win__title {
+  color: var(--fg-3);
+}
+
+.win:not(.is-focused) .win__bar {
+  opacity: .88;
+}
+
+/* ---------- Title bar & traffic lights ---------- */
+.win__bar {
+  position: relative;
+  flex: 0 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding-inline: 14px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-1) 42%, transparent);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.win__lights {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.win__light {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fg-3);
+  opacity: .42;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18);
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    opacity var(--dur-1) var(--ease-out),
+    transform 140ms var(--ease-out);
+  cursor: pointer;
+}
+
+/* Subtle symbol revealed on hover/focus of the traffic-light group */
+.win__light::after {
+  content: "";
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bg);
+  opacity: 0;
+  transition: opacity 120ms var(--ease-out);
+}
+.win__light--close::after { content: "×"; font-size: 10px; }
+.win__light--min::after   { content: "−"; font-size: 10px; }
+.win__light--max::after   { content: "+"; font-size: 9.5px; }
+
+/* Monochrome: lights firm up on title-bar hover/focus (no accent colour on this site) */
+.win__bar:hover .win__light,
+.win__bar:focus-within .win__light {
+  opacity: 1;
+  background: var(--fg-2);
+}
+.win__bar:hover .win__light--close,
+.win__bar:focus-within .win__light--close {
+  background: var(--fg);
+}
+
+.win__lights:hover .win__light::after,
+.win__lights:focus-within .win__light::after {
+  opacity: 1;
+}
+
+.win__light:active {
+  transform: scale(.9);
+}
+
+.win__light:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.win__title {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+  color: var(--fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 148px);
+  pointer-events: none;
+  transition: color var(--dur-1) var(--ease-out);
+}
+
+.win__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.win:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile sheet / modal mode (< 768px) ---------- */
+@media (max-width: 767px) {
+  body.win-mobile-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .win-layer.has-mobile-win .win-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .38);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    pointer-events: auto;
+    z-index: 0;
+  }
+
+  :root[data-theme="dark"] .win-layer.has-mobile-win .win-scrim {
+    background: rgba(0, 0, 0, .62);
+  }
+
+  .win {
+    top: calc(var(--header-h) + 12px);
+    left: 50%;
+    width: min(calc(100vw - 20px), 560px);
+    height: calc(100svh - var(--header-h) - 28px);
+    max-width: calc(100vw - 20px);
+    max-height: calc(100svh - var(--header-h) - 28px);
+    border-radius: 14px;
+    transform: translate3d(-50%, 16px, 0) scale(.97);
+  }
+
+  .win.is-open {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+
+  .win.is-closing,
+  .win.is-minimizing {
+    transform: translate3d(-50%, 22px, 0) scale(.96);
+  }
+
+  .win__bar {
+    flex: 0 0 46px;
+    height: 46px;
+    padding-inline: 10px;
+  }
+
+  .win__lights {
+    left: 4px;
+    gap: 0;
+  }
+
+  /* Comfortable >= 36–44px touch targets while keeping authentic dot size */
+  .win__light {
+    width: 36px;
+    height: 42px;
+    border-radius: 8px;
+    background: transparent !important;
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  .win__light--close {
+    width: 42px;
+  }
+
+  .win__light::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+  }
+  .win__light--close::before { background: var(--fg); }
+  .win__light--min::before   { background: var(--fg-3); }
+  .win__light--max { display: none; }
+
+  .win__light::after {
+    position: absolute;
+    opacity: .9;
+  }
+
+  .win__title {
+    max-width: calc(100% - 172px);
+    font-size: 13px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .win,
+  .win.is-open,
+  .win.is-closing,
+  .win.is-minimizing {
+    transition-duration: .01ms !important;
+  }
+}

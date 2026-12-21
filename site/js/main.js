@@ -1,0 +1,26 @@
+// Lincy v4 — app entry. Owned by the integrator.
+import './core/i18n.js';
+import { initPage } from './page.js';
+import { reveal } from './core/motion.js';
+import { initScrollspy } from './core/scrollspy.js';
+
+try { initPage(); } catch (err) { console.error('[page] init failed', err); }
+
+const mount = async (path, target, label) => {
+  try {
+    const mod = await import(path);
+    await mod.init?.(target);
+  } catch (err) {
+    console.error(`[${label}] init failed`, err);
+  }
+};
+
+await Promise.allSettled([
+  mount('./sections/project.js', document.getElementById('project-root'), 'project'),
+  mount('./sections/dock.js', document.querySelector('[data-section="dock"]'), 'dock'),
+  mount('./sections/windows.js', document.body, 'windows'),
+]);
+
+reveal(document);
+initScrollspy();
+window.dispatchEvent(new Event('app:ready'));
