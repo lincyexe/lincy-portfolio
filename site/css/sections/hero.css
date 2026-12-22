@@ -53,6 +53,30 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+/* depth version of the print (js/sections/hero3d.js): the shader does the grading and the edge fade */
+.hero__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.hero.is-gl .hero__photo { -webkit-mask-image: none; mask-image: none; }
+.js .hero.is-gl .hero__photo .hero__img { opacity: 0; transition: none; }
+
+/* the long take (js/sections/flight.js): particles above the page, below the header, windows and Dock */
+.flight {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  visibility: hidden;
+}
+.flight.is-on { visibility: visible; }
+
 /* vignette: keeps the copy and the ticker readable */
 .hero::before {
   content: "";
@@ -135,7 +159,16 @@
   text-wrap: balance;
   text-shadow: 0 1px 24px rgba(0, 0, 0, .35);
 }
-.hero__title .w > span { transition-delay: calc(120ms + var(--i, 0) * 34ms); }
+.hero__title .w { padding-inline: .04em; margin-inline: -.04em; }
+.hero__title .w > span {
+  transform-origin: 50% 100%;
+  transition: transform 1.1s var(--ease-out) calc(120ms + var(--i, 0) * 38ms);
+}
+/* each word swings up from the floor, in perspective */
+.js .hero__title.split:not(.is-in) .w > span {
+  transform: perspective(420px) translate3d(0, 105%, -60px) rotateX(-82deg);
+  transition: none;
+}
 
 .hero__sub {
   font-size: var(--fs-body);

@@ -21,6 +21,7 @@
   <meta name="twitter:image" content="https://lincy-portfolio.pages.dev/assets/og-image.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/portrait/lincy-nyc-960.webp 960w, assets/img/portrait/lincy-nyc.webp 1500w" imagesizes="(max-width: 859px) 100vw, 64vw">
+  <link rel="modulepreload" href="js/sections/hero3d.js">
 
   <script src="js/boot.js"></script>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -34,6 +35,7 @@
   <link rel="stylesheet" href="css/sections/windows.css">
   <link rel="stylesheet" href="css/sections/terminal.css">
   <link rel="stylesheet" href="css/sections/cv.css">
+  <link rel="stylesheet" href="css/sections/card.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -115,7 +117,7 @@
         <aside class="sec-aside" data-reveal="fade">
           <h2 id="parcours-label" class="label" data-i18n="bg.label">02 / Parcours</h2>
         </aside>
-        <div class="parcours-root" id="parcours-root" data-reveal="up"></div>
+        <div class="parcours-root" id="parcours-root"></div>
       </div>
     </section>
 
@@ -124,7 +126,7 @@
         <aside class="sec-aside" data-reveal="fade">
           <h2 id="contact-label" class="label" data-i18n="contact.label">03 / Contact</h2>
         </aside>
-        <div class="contact-root" id="contact-root" data-reveal="up"></div>
+        <div class="contact-root" id="contact-root"></div>
       </div>
     </section>
   </main>

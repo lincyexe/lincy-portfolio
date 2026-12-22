@@ -21,6 +21,45 @@
   .pl-media { max-width: 640px; }
 }
 
+/* Perspective stage: .pl-space holds the camera, .pl-rig turns (scroll + pointer), the vial stands in front */
+.pl-space { perspective: 1300px; }
+.pl-rig {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--sx, 0deg) + var(--rx, 0deg))) rotateY(var(--ry, 0deg));
+  transition: transform 500ms var(--ease-out);
+}
+.pl-vial {
+  position: absolute;
+  z-index: 2;
+  top: -14%;
+  right: -2%;
+  width: 46%;
+  height: 114%;
+  transform: translateZ(64px);
+  pointer-events: none;
+}
+.pl-vial__gl { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.pl-vial__grab {
+  position: absolute;
+  inset: 8% 24%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.pl-vial.is-dragging .pl-vial__grab { cursor: grabbing; }
+.pl-vial.is-off .pl-vial__grab { pointer-events: none; }
+/* the live vial replaces the one in the first screenshot */
+.pl-shot:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 56%;
+  background: linear-gradient(to right, transparent, #0B0B0B 14%);
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out);
+}
+.pl.has-vial .pl-shot:first-child::after { opacity: 1; }
+
 .pl-win {
   position: relative;
   border-radius: var(--r-sm);
@@ -29,11 +68,8 @@
   overflow: hidden;
   isolation: isolate;
   transition:
-    box-shadow var(--dur-2) var(--ease-out),
-    opacity var(--dur-3) var(--ease-out) var(--d, 0ms),
-    transform var(--dur-3) var(--ease-out) var(--d, 0ms);
+    box-shadow var(--dur-2) var(--ease-out);
 }
-.pl-win.is-in { transition-delay: 0ms; }
 
 .pl-win__bar {
   position: relative;
@@ -79,26 +115,24 @@
   background: #0B0B0B;
 }
 .pl-stage {
-  --mx: 0px;
-  --my: 0px;
   position: absolute;
-  inset: 0 -10px -8px;
-  translate: var(--mx) var(--my);
-  transition: translate var(--dur-4) var(--ease-out);
+  inset: 0;
+  perspective: 900px;
 }
 .pl-shot {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.025);
-  transform-origin: 50% 0;
+  /* shots turn past like the faces of a carousel */
+  transform: translate3d(46%, 0, -260px) rotateY(-52deg);
   transition:
-    opacity var(--dur-4) var(--ease-out),
-    transform 1400ms var(--ease-out);
+    opacity 620ms var(--ease-out),
+    transform 1100ms var(--ease-out);
 }
+.pl-shot.is-before { transform: translate3d(-46%, 0, -260px) rotateY(52deg); }
 .pl-shot.is-active {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 .pl-shot picture,
 .pl-shot img {
@@ -123,11 +157,7 @@
 @media (hover: hover) and (pointer: fine) {
   .pl:hover .pl-shot img { filter: none; }
   .pl:hover .pl-win__dots i { opacity: .7; }
-  .pl-win.is-in:hover {
-    transform: translate3d(0, -3px, 0);
-    box-shadow: 0 0 0 1px var(--line), var(--shadow-preview);
-    transition-duration: var(--dur-2), var(--dur-3), var(--dur-3);
-  }
+  .pl:hover .pl-win { box-shadow: 0 0 0 1px var(--line), var(--shadow-preview); }
 }
 
 /* ---------- Controls: 01 02 03 · caption · pause ---------- */
@@ -340,7 +370,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pl-stage { translate: none; transition: none; }
-  .pl-shot { transform: none; }
+  .pl-rig, .pl-shot, .pl-shot.is-before { transform: none; }
   .pl.is-auto .pl-tab.is-active .pl-tab__bar::after { animation: none; transform: scaleX(1); }
 }

@@ -84,6 +84,10 @@ export const PROJECT = {
     fr: 'Aperçu du site vitrine PharmaLincy',
     en: 'Preview of the PharmaLincy showcase site',
   },
+  vialCaption: {
+    fr: 'Fiole 3D en direct · glisser pour la faire tourner',
+    en: 'Live 3D vial · drag to spin it',
+  },
   shots: [
     {
       avif: 'assets/img/pharmalincy/frame-01-800.avif 800w, assets/img/pharmalincy/frame-01.avif 1280w',

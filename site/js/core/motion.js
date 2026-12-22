@@ -97,7 +97,8 @@ export function progress(el, cb, { mode = 'pin', margin = '25%' } = {}) {
       if (cb) cb(p);
     }
   };
-  const obs = new IntersectionObserver(([e]) => {
+  const obs = new IntersectionObserver((es) => {
+    const e = es.at(-1); // several changes can arrive in one batch
     if (e.isIntersecting && !stop) stop = ticker(compute);
     else if (!e.isIntersecting && stop) { stop(); stop = null; compute(); }
   }, { rootMargin: `${margin} 0px ${margin} 0px` });

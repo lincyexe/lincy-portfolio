@@ -2,7 +2,7 @@
 // Facts: DESIGN.md §6 only. DOM-built output (never innerHTML); past output keeps its language.
 import { h, toast } from '../core/dom.js';
 import { tr, getLang, setLang, locale } from '../core/i18n.js';
-import { reduced, finePointer, scrollToId } from '../core/motion.js';
+import { reduced, finePointer, scrollToId, ticker } from '../core/motion.js';
 
 const EMAIL = 'leo.lincy-garcia@epitech.eu';
 const GITHUB = 'https://github.com/lincyexe';
@@ -42,6 +42,7 @@ const CMDS = {
   theme: { names: ['theme'], args: ['light', 'dark'] },
   lang: { names: ['lang'], args: ['fr', 'en'] },
   date: { names: ['date'] },
+  donut: { names: ['donut'] },
   ls: { names: ['ls'] },
   clear: { names: ['clear'], aliases: ['cls'] },
 };
@@ -53,7 +54,7 @@ for (const [key, c] of Object.entries(CMDS)) {
   NAMES.push(...c.names);
 }
 
-const CHIP_CMDS = ['help', 'whoami', 'projet', 'cv', 'contact'];
+const CHIP_CMDS = ['help', 'whoami', 'projet', 'cv', 'contact', 'donut'];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const lcp = (list) => list.reduce((a, b) => {
@@ -61,6 +62,35 @@ const lcp = (list) => list.reduce((a, b) => {
   while (i < a.length && a[i] === b[i]) i++;
   return a.slice(0, i);
 });
+
+// The spinning torus of donut.c: A and B are the two rotation angles.
+function donutFrame(A, B, cols, rows) {
+  const chars = '.,-~:;=!*#$@';
+  const cells = new Array(cols * rows).fill(' ');
+  const depth = new Float32Array(cols * rows);
+  const ky = rows * 0.68;
+  const kx = ky * 2; // character cells are about twice as tall as wide
+  const cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(B), sB = Math.sin(B);
+  for (let j = 0; j < 6.28; j += 0.07) {
+    const ct = Math.cos(j), st = Math.sin(j);
+    for (let i = 0; i < 6.28; i += 0.02) {
+      const cp = Math.cos(i), sp = Math.sin(i);
+      const h = ct + 2;
+      const ooz = 1 / (sp * h * sA + st * cA + 5);
+      const t = sp * h * cA - st * sA;
+      const x = Math.floor(cols / 2 + kx * ooz * (cp * h * cB - t * sB));
+      const y = Math.floor(rows / 2 + ky * ooz * (cp * h * sB + t * cB));
+      const o = x + cols * y;
+      if (x < 0 || x >= cols || y < 0 || y >= rows || ooz <= depth[o]) continue;
+      const lum = Math.floor(8 * ((st * sA - sp * ct * cA) * cB - sp * ct * sA - st * cA - cp * ct * sB));
+      depth[o] = ooz;
+      cells[o] = chars[Math.max(0, lum)];
+    }
+  }
+  let text = '';
+  for (let r = 0; r < rows; r++) text += `${cells.slice(r * cols, (r + 1) * cols).join('')}\n`;
+  return text.slice(0, -1);
+}
 
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* fall through */ }
@@ -169,6 +199,56 @@ export function mount(bodyEl, ctx = {}) {
     },
   }))));
 
+  /* ---------- donut animation ---------- */
+  const DONUT_MS = 30000;
+  const FRAME_MS = 1000 / 30;
+  let donut = null; // { pre, cols, rows, A, B, spent, last, stop }
+
+  const drawDonut = (d) => { d.pre.textContent = donutFrame(d.A, d.B, d.cols, d.rows); };
+
+  function donutStep(t) {
+    const d = donut;
+    if (!d) return;
+    if (!d.last) { d.last = t; return; }
+    const dt = t - d.last;
+    if (dt < FRAME_MS - 2) return;
+    d.last = t;
+    d.spent += Math.min(dt, 100);
+    d.A += 0.07;
+    d.B += 0.035;
+    drawDonut(d);
+    if (d.spent >= DONUT_MS) stopDonut();
+  }
+
+  function pauseDonut(paused) {
+    if (!donut) return;
+    if (paused) {
+      donut.stop?.();
+      donut.stop = null;
+    } else if (!donut.stop) {
+      donut.last = 0;
+      donut.stop = ticker(donutStep);
+    }
+  }
+
+  // The last frame stays in the history
+  function stopDonut() {
+    pauseDonut(true);
+    donut = null;
+  }
+
+  window.addEventListener('window:state', (e) => {
+    if (e.detail?.id !== 'terminal') return;
+    if (!e.detail.open) stopDonut();
+    else pauseDonut(e.detail.minimized);
+  });
+
+  // Ctrl+C also works when the focus is elsewhere in the terminal
+  root.addEventListener('keydown', (e) => {
+    if (!donut || e.target === input || !e.ctrlKey || e.key.toLowerCase() !== 'c') return;
+    if (!String(getSelection() || '')) stopDonut();
+  });
+
   /* ---------- commands ---------- */
   const H = {
     help() {
@@ -187,6 +267,7 @@ export function mount(bodyEl, ctx = {}) {
         ['theme light|dark', L('changer le thème noir/blanc', 'switch light/dark theme')],
         ['lang fr|en', L('changer la langue', 'switch language')],
         ['date', L('heure à Mulhouse', 'time in Mulhouse')],
+        ['donut', L('un donut en 3D, comme donut.c', 'a 3D donut, donut.c style')],
         ['ls', L('lister les sections', 'list the sections')],
         ['clear', L('effacer l’écran (Ctrl+L)', 'clear the screen (Ctrl+L)')],
       ];
@@ -380,6 +461,31 @@ export function mount(bodyEl, ctx = {}) {
       out(line(`${s} · Mulhouse`));
     },
 
+    donut() {
+      const still = reduced();
+      const probe = h('span', {}, '0'.repeat(10));
+      const pre = h('pre.term__donut', { 'aria-hidden': 'true' }, probe);
+      const sr = h('span.sr-only', {}, still
+        ? tr({ fr: 'Image fixe d’un donut en 3D dessiné en ASCII.', en: 'Still picture of a 3D donut drawn in ASCII.' })
+        : tr({ fr: 'Un donut en 3D tourne en ASCII. Ctrl+C pour l’arrêter.', en: 'A 3D ASCII donut is spinning. Press Ctrl+C to stop it.' }));
+      const block = out(pre, sr);
+      const charW = probe.offsetWidth / 10;
+      // Fit the width and the visible height (rows are ~14px; keep room for the prompt)
+      const fitW = charW ? Math.floor(pre.clientWidth / charW) : 60;
+      const fitH = Math.floor((scroller.clientHeight - 96) / 13.8);
+      const rows = Math.max(10, Math.min(22, fitH, Math.round((fitW * 22) / 60)));
+      const cols = Math.max(24, Math.min(60, fitW, Math.round((rows * 60) / 22)));
+      const d = { pre, cols, rows, A: 1, B: 0.5, spent: 0, last: 0, stop: null };
+      drawDonut(d);
+      if (!still && finePointer()) {
+        block.append(line(dim(tr({ fr: 'Ctrl+C pour arrêter.', en: 'Ctrl+C to stop.' }))));
+      }
+      toBottom();
+      if (still) return;
+      donut = d;
+      pauseDonut(false);
+    },
+
     ls() {
       out(h('div.term__ls', {}, LS_ENTRIES.map((item) => h('button.term__cmd', {
         type: 'button',
@@ -393,6 +499,7 @@ export function mount(bodyEl, ctx = {}) {
     },
 
     clear() {
+      stopDonut();
       log.replaceChildren();
     },
   };
@@ -406,6 +513,7 @@ export function mount(bodyEl, ctx = {}) {
   let token = 0;
 
   function exec(raw) {
+    stopDonut();
     echo(raw);
     const text = raw.trim();
     if (!text) return;
@@ -539,6 +647,7 @@ export function mount(bodyEl, ctx = {}) {
       if (input.selectionStart !== input.selectionEnd) return;
       e.preventDefault();
       token++;
+      stopDonut();
       echo(`${input.value}^C`);
       input.value = '';
     }

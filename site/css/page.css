@@ -189,6 +189,17 @@
 }
 
 /* ---------- Contact ---------- */
+.contact-root {
+  display: grid;
+  gap: 36px 32px;
+  align-items: center;
+}
+@media (min-width: 1040px) {
+  .contact-root { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+@media (max-width: 1039px) {
+  .contact-card { max-width: 320px; }
+}
 .contact-body {
   display: flex;
   flex-direction: column;

@@ -172,12 +172,27 @@
     0 0 0 1px rgba(0, 0, 0, .08),
     0 14px 36px -12px rgba(0, 0, 0, .22),
     0 4px 10px -4px rgba(0, 0, 0, .10);
+  position: relative;
   opacity: 0;
-  transform: translate3d(0, 6px, 0) scale(.985);
+  visibility: hidden;
+  transform-origin: 0 50%; /* page-turn hinge */
   pointer-events: none;
-  transition:
-    opacity 240ms var(--ease-out),
-    transform 300ms var(--ease-out);
+}
+
+/* Shadow cast by the turning page onto the one below (animated from cv.js) */
+.cv__paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Keep the lifting page from adding scrollbars to the canvas */
+.cv__stage.is-turning {
+  overflow: clip;
+  overflow-clip-margin: 40px;
 }
 
 .win.is-maximized .cv__paper {
@@ -193,7 +208,7 @@
 
 .cv__paper[data-active="true"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -253,7 +268,6 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .cv__paper,
   .cv__seg-thumb {
     transition-duration: .01ms !important;
   }

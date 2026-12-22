@@ -211,6 +211,11 @@ body {
 }
 .js [data-reveal="up"]:not(.is-in) { opacity: 0; transform: translate3d(0, 14px, 0); }
 .js [data-reveal="fade"]:not(.is-in) { opacity: 0; }
+.js [data-reveal="tilt"]:not(.is-in) { opacity: 0; transform: perspective(1200px) translate3d(0, 60px, -120px) rotateX(24deg); }
+[data-reveal="tilt"] { --dur-3: 1100ms; transform-origin: 50% 100%; }
+/* rows unfold one after the other, hinged on their top edge */
+.js [data-reveal="fold"]:not(.is-in) { opacity: 0; transform: perspective(900px) rotateX(-86deg); }
+[data-reveal="fold"] { --dur-3: 900ms; --stagger: 90ms; transform-origin: 50% 0; }
 .js [data-reveal="scale"]:not(.is-in) { opacity: 0; transform: scale(.98); }
 .js [data-reveal="mask"]:not(.is-in) { clip-path: inset(0 0 100% 0); transform: translate3d(0, 12px, 0); }
 [data-reveal="mask"] { clip-path: inset(0 0 0 0); }

@@ -2,12 +2,17 @@
 // Strict CSP: positions and sizes updated solely via el.style.setProperty().
 import { h } from '../core/dom.js';
 import { getLang, onLang, tr, bindAttr } from '../core/i18n.js';
-import { clamp, reduced } from '../core/motion.js';
+import { clamp, reduced, ticker } from '../core/motion.js';
 
 const MOBILE_BP = 768;
 const MIN_MARGIN_X = 8;
 const MIN_MARGIN_TOP = 8;
 const MIN_MARGIN_BOTTOM = 12;
+// Must match the CSS durations in windows.css
+const ENTER_MS = 520;
+const MINIMIZE_MS = 380;
+const CLOSE_MS = 260;
+const MAX_TILT = 7; // degrees, while dragging
 
 const APPS = {
   terminal: {
@@ -88,6 +93,61 @@ function clampPos(x, y, w, h, vw, vh, topMin) {
     x: Math.round(clamp(x, MIN_MARGIN_X, maxX)),
     y: Math.round(clamp(y, topMin, maxY)),
   };
+}
+
+// Leans the window with the drag velocity; a spring brings it back flat.
+function createTilt(st) {
+  let stop = null;
+  let px = 0;
+  let py = 0;
+  let last = 0;
+  const x = { a: 0, v: 0 };
+  const y = { a: 0, v: 0 };
+
+  function reset() {
+    stop?.();
+    stop = null;
+    x.a = x.v = y.a = y.v = 0;
+    st.el.classList.remove('is-tilting');
+    st.el.style.removeProperty('--tilt-x');
+    st.el.style.removeProperty('--tilt-y');
+    st.el.style.removeProperty('transform-origin');
+  }
+
+  function spring(axis, target, n) {
+    axis.v += ((target - axis.a) * 0.12 - axis.v * 0.3) * n;
+    axis.a += axis.v * n;
+  }
+
+  function step(t) {
+    const dt = last ? clamp(t - last, 8, 32) : 16;
+    last = t;
+    const dragging = st.el.classList.contains('is-dragging');
+    const angle = (delta) => (dragging ? clamp((delta / dt) * 5, -MAX_TILT, MAX_TILT) : 0);
+    spring(x, -angle(st.rect.y - py), dt / 16);
+    spring(y, angle(st.rect.x - px), dt / 16);
+    px = st.rect.x;
+    py = st.rect.y;
+    if (!dragging && [x.a, x.v, y.a, y.v].every((n) => Math.abs(n) < 0.04)) {
+      reset();
+      return;
+    }
+    st.el.style.setProperty('--tilt-x', `${clamp(x.a, -MAX_TILT, MAX_TILT).toFixed(2)}deg`);
+    st.el.style.setProperty('--tilt-y', `${clamp(y.a, -MAX_TILT, MAX_TILT).toFixed(2)}deg`);
+  }
+
+  // Pivot on the grabbed point so it stays glued to the pointer
+  function start(originX, originY) {
+    if (reduced()) return;
+    st.el.style.setProperty('transform-origin', `${Math.round(originX)}px ${Math.round(originY)}px`);
+    st.el.classList.add('is-tilting');
+    px = st.rect.x;
+    py = st.rect.y;
+    last = 0;
+    if (!stop) stop = ticker(step);
+  }
+
+  return { start, reset };
 }
 
 function isPhotoViewerOpen() {
@@ -214,6 +274,7 @@ export async function init(container = document.body) {
 
   function toggleMaximize(st) {
     if (isMobile() || !st.open || st.minimized) return;
+    st.tilt.reset();
     if (st.maximized) {
       st.maximized = false;
       st.el.classList.remove('is-maximized');
@@ -241,9 +302,11 @@ export async function init(container = document.body) {
     raiseFocus(st.id);
   }
 
-  function hideAfterTransition(st, cls, onDone) {
+  function hideAfterTransition(st, cls, duration, onDone) {
     clearTimeout(st.hideTimer);
-    st.el.classList.remove('is-open', 'is-focused');
+    clearTimeout(st.enterTimer);
+    st.tilt.reset();
+    st.el.classList.remove('is-open', 'is-entering', 'is-focused');
     st.el.classList.add(cls);
     const finish = () => {
       clearTimeout(st.hideTimer);
@@ -254,7 +317,7 @@ export async function init(container = document.body) {
     if (reduced()) {
       finish();
     } else {
-      st.hideTimer = window.setTimeout(finish, 260);
+      st.hideTimer = window.setTimeout(finish, duration);
     }
   }
 
@@ -267,7 +330,7 @@ export async function init(container = document.body) {
     clearFocusToNext(id);
     syncMobileLayer();
     emitState(st);
-    hideAfterTransition(st, 'is-minimizing', () => {
+    hideAfterTransition(st, 'is-minimizing', MINIMIZE_MS, () => {
       if (hadFocus && !focusedId) restoreOpener(st);
     });
   }
@@ -289,7 +352,7 @@ export async function init(container = document.body) {
       if (hadFocus && !focusedId) restoreOpener(st);
       return;
     }
-    hideAfterTransition(st, 'is-closing', () => {
+    hideAfterTransition(st, 'is-closing', CLOSE_MS, () => {
       if (!hadFocus) return;
       if (st.opener && st.opener.isConnected && !st.opener.closest('[hidden]')) {
         st.opener.focus({ preventScroll: true });
@@ -325,6 +388,7 @@ export async function init(container = document.body) {
       originX = st.rect.x;
       originY = st.rect.y;
       st.el.classList.add('is-dragging');
+      st.tilt.start(e.clientX - originX, e.clientY - originY);
       st.bar.setPointerCapture(pointerId);
     });
 
@@ -421,9 +485,12 @@ export async function init(container = document.body) {
       mountPromise: null,
       pendingOpts: {},
       hideTimer: 0,
+      enterTimer: 0,
+      tilt: null,
       hasCustomTitle: false,
     };
 
+    st.tilt = createTilt(st);
     applyRect(st);
     el.addEventListener('pointerdown', () => {
       if (st.open && !st.minimized && focusedId !== st.id) raiseFocus(st.id);
@@ -519,12 +586,13 @@ export async function init(container = document.body) {
 
     if (wasHidden) {
       setDockOrigin(st);
-      if (reduced()) {
-        st.el.classList.add('is-open');
-      } else {
-        void st.el.offsetWidth;
-        st.el.classList.add('is-open');
+      clearTimeout(st.enterTimer);
+      if (!reduced()) {
+        void st.el.offsetWidth; // commit the Dock pose before animating out of it
+        st.el.classList.add('is-entering');
+        st.enterTimer = window.setTimeout(() => st.el.classList.remove('is-entering'), ENTER_MS);
       }
+      st.el.classList.add('is-open');
     }
 
     raiseFocus(id);

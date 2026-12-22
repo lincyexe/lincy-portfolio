@@ -75,6 +75,17 @@
   border-left: 2px solid var(--fg);
 }
 
+/* donut command: up to 60×22 characters */
+.term__donut {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.15;
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow: hidden;
+}
+
 /* Prompt & live input */
 .term__prompt {
   white-space: pre;

@@ -2,6 +2,9 @@
 // Strict CSP: only seg.style.setProperty('--seg-i', ...).
 import { h, s } from '../core/dom.js';
 import { getLang, onLang, tr } from '../core/i18n.js';
+import { reduced } from '../core/motion.js';
+
+const TURN_MS = 620;
 
 const DOCS = [
   {
@@ -133,7 +136,7 @@ export function mount(bodyEl, ctx = {}) {
     h('div.cv__actions', {}, downloadBtn, openBtn),
   );
 
-  // Stage displaying stacked A4 sheets with smooth crossfade
+  // Stage displaying stacked A4 sheets, turned like real pages
   const stage = h(
     'div.cv__stage',
     {
@@ -177,9 +180,40 @@ export function mount(bodyEl, ctx = {}) {
     ctx.setTitle?.(`${doc.filename} — ${tr({ fr: 'Aperçu', en: 'Preview' })}`);
   }
 
+  // Page turn around the left hinge: forward lifts the old sheet away,
+  // backward lays the new one back down. The sheet underneath gets a light shadow.
+  let turn = [];
+  function endTurn() {
+    turn.forEach((a) => a.cancel());
+    turn = [];
+    stage.classList.remove('is-turning');
+  }
+
+  function turnPage(from, to) {
+    endTurn();
+    if (from === to || reduced() || !stage.offsetParent) return;
+    const forward = to > from;
+    const top = sheets[forward ? from : to].paper;
+    const under = sheets[forward ? to : from].paper;
+    const flat = { transform: 'perspective(1800px) rotateY(0deg)', opacity: 1, visibility: 'visible', zIndex: 2 };
+    const away = { ...flat, transform: 'perspective(1800px) rotateY(-100deg)', opacity: 0 };
+    const mid = { transform: 'perspective(1800px) rotateY(-75deg)', opacity: 1, visibility: 'visible', zIndex: 2 };
+    const frames = [flat, { ...mid, offset: 0.75 }, away];
+    const timing = { duration: TURN_MS, easing: 'cubic-bezier(.45, .05, .35, 1)' };
+    const shade = [{ opacity: 0.22 }, { opacity: 0 }];
+    stage.classList.add('is-turning');
+    turn = [
+      top.animate(forward ? frames : [away, { ...mid, offset: 0.25 }, flat], timing),
+      under.animate([{ opacity: 1, visibility: 'visible' }, { opacity: 1, visibility: 'visible' }], timing),
+      under.animate(forward ? shade : [...shade].reverse(), { ...timing, pseudoElement: '::after' }),
+    ];
+    turn[0].onfinish = endTurn;
+  }
+
   function select(idx, { focusTab = false, fromUser = false } = {}) {
     if (idx < 0 || idx >= DOCS.length) return;
     if (fromUser) userPicked = true;
+    const previous = activeIdx;
     activeIdx = idx;
     const doc = DOCS[activeIdx];
 
@@ -205,6 +239,7 @@ export function mount(bodyEl, ctx = {}) {
     });
 
     updateTitle();
+    if (previous !== idx) turnPage(previous, idx);
   }
 
   DOCS.forEach((doc, i) => {

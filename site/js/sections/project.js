@@ -3,8 +3,9 @@
 // Builds the whole module inside `root`. Children carry data-reveal → call reveal(document) afterwards.
 import { h } from '../core/dom.js';
 import { tr, onLang } from '../core/i18n.js';
-import { reduced, finePointer } from '../core/motion.js';
+import { reduced, finePointer, progress } from '../core/motion.js';
 import { PROJECT } from '../content.js';
+import { stage } from '../gl/stage.js';
 
 const AUTO_MS = 5200;
 const pad = (n) => String(n).padStart(2, '0');
@@ -34,7 +35,7 @@ export function init(root) {
   const stage = h('div.pl-stage', {}, frames);
   const viewport = h('div.pl-viewport', {}, stage);
 
-  const win = h('figure.pl-win', { 'data-reveal': 'up' },
+  const win = h('figure.pl-win', {},
     h('div.pl-win__bar', { 'aria-hidden': 'true' },
       h('span.pl-win__dots', {}, h('i'), h('i'), h('i')),
       h('span.pl-win__title.mono', { text: PROJECT.windowTitle }),
@@ -57,14 +58,16 @@ export function init(root) {
   labelTabs();
 
   const caption = h('p.pl-caption', { 'aria-hidden': 'true' });
-  const setCaption = () => { caption.textContent = tr(shots[index].caption); };
+  let vial = null;
+  const setCaption = () => { caption.textContent = tr(vial && index === 0 ? PROJECT.vialCaption : shots[index].caption); };
   setCaption();
 
   const pauseBtn = h('button.pl-pause', { type: 'button' }, h('span.pl-pause__icon', { 'aria-hidden': 'true' }));
   const tabGroup = h('div.pl-tabs', { role: 'group', 'i18n:aria-label': PROJECT.shotsLabel }, tabs);
   const controls = h('div.pl-controls', { 'data-reveal': 'fade', 'data-delay': '120' }, tabGroup, caption, pauseBtn);
 
-  const media = h('div.pl-media', {}, win, controls);
+  const rig = h('div.pl-rig', {}, win);
+  const media = h('div.pl-media', {}, h('div.pl-space', { 'data-reveal': 'tilt' }, rig), controls);
 
   /* ---------- text ---------- */
   const segs = h('span.pl-meter', { 'aria-hidden': 'true' },
@@ -90,16 +93,44 @@ export function init(root) {
   const mod = h('article.pl', { 'aria-labelledby': 'pl-title' }, media, text);
   root.replaceChildren(mod);
 
+  /* ---------- live 3D vial, standing in front of the window (first shot only) ---------- */
+  const mountVial = async () => {
+    try {
+      const { createVial } = await import('./vial.js');
+      vial = createVial({ host: mod });
+    } catch (err) { console.warn('[vial] keeping the screenshot', err); }
+    if (!vial) return;
+    rig.append(vial.el);
+    mod.classList.add('has-vial');
+    vial.setActive(index === 0);
+    setCaption();
+    window.dispatchEvent(new Event('vial:ready'));
+  };
+  if (!reduced()) {
+    // Right after the hero when it runs in WebGL (the particles need their target), else when it gets close
+    let mounted = false;
+    const once = () => { if (!mounted) { mounted = true; near.disconnect(); mountVial(); } };
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) once(); }, { rootMargin: '300px 0px' });
+    near.observe(win);
+    if (stage.hero) once(); else window.addEventListener('hero:ready', once, { once: true });
+  }
+
   /* ---------- state ---------- */
   const go = (next) => {
     next = ((next % total) + total) % total;
     if (next === index) return;
+    const dir = next > index ? 1 : -1;
+    frames.forEach((f, i) => { if (i !== index) f.classList.toggle('is-before', dir < 0 && i === next); });
+    void frames[next].offsetWidth; // start the incoming shot from the right side of the turn
+    frames[index].classList.toggle('is-before', dir > 0);
     frames[index].classList.remove('is-active');
     frames[index].setAttribute('aria-hidden', 'true');
     tabs[index].classList.remove('is-active');
     tabs[index].setAttribute('aria-pressed', 'false');
     index = next;
+    frames[index].classList.remove('is-before');
     frames[index].classList.add('is-active');
+    vial?.setActive(index === 0);
     frames[index].removeAttribute('aria-hidden');
     tabs[index].classList.add('is-active');
     tabs[index].setAttribute('aria-pressed', 'true');
@@ -154,31 +185,28 @@ export function init(root) {
   // Touch: a tap brings the colour in (no hover on coarse pointers); leaving the viewport resets it.
   mod.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') mod.classList.add('is-touched'); });
 
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+  new IntersectionObserver((es) => {
+    visible = es.at(-1).isIntersecting;
     if (!visible) mod.classList.remove('is-touched');
     sync();
   }, { threshold: 0.25 }).observe(win);
 
-  /* ---------- pointer parallax inside the frame (fine pointer only) ---------- */
-  if (finePointer()) {
-    let raf = 0;
-    viewport.addEventListener('pointermove', (e) => {
-      if (reduced()) return;
-      const r = viewport.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        stage.style.setProperty('--mx', `${(-x * 12).toFixed(2)}px`);
-        stage.style.setProperty('--my', `${(-(y + 0.5) * 6).toFixed(2)}px`);
+  /* ---------- the window lives in perspective: scroll and pointer tilt it ---------- */
+  if (!reduced()) {
+    progress(win, (p) => rig.style.setProperty('--sx', `${((0.5 - p) * 16).toFixed(2)}deg`), { mode: 'view' });
+    if (finePointer()) {
+      mod.addEventListener('pointermove', (e) => {
+        const r = win.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+        rig.style.setProperty('--ry', `${(x * 5).toFixed(2)}deg`);
+        rig.style.setProperty('--rx', `${(-y * 3.5).toFixed(2)}deg`);
       });
-    });
-    viewport.addEventListener('pointerleave', () => {
-      cancelAnimationFrame(raf);
-      stage.style.setProperty('--mx', '0px');
-      stage.style.setProperty('--my', '0px');
-    });
+      mod.addEventListener('pointerleave', () => {
+        rig.style.setProperty('--ry', '0deg');
+        rig.style.setProperty('--rx', '0deg');
+      });
+    }
   }
 
   onLang(() => { labelTabs(); setCaption(); sync(); });

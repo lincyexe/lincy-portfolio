@@ -20,6 +20,8 @@
   --win-mx: 0px;
   --win-my: 120px;
   --win-z: 1;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
 
   position: fixed;
   top: 0;
@@ -42,43 +44,67 @@
   box-shadow: var(--shadow-window);
   color: var(--fg);
 
+  /* Resting pose while hidden: small and tipped back, on the Dock icon.
+     No transform transition here, so this pose is applied instantly. */
   opacity: 0;
-  transform: translate3d(var(--win-x), var(--win-y), 0) scale(.94) translateY(14px);
+  transform: translate3d(calc(var(--win-x) + var(--win-mx)), calc(var(--win-y) + var(--win-my)), 0)
+    perspective(1200px) rotateX(42deg) scale(.2);
   transform-origin: 50% 50%;
   transition:
-    opacity 220ms var(--ease-out),
-    transform 300ms var(--ease-out),
     width 280ms var(--ease-out),
     height 280ms var(--ease-out),
     box-shadow var(--dur-1) var(--ease-out);
-  will-change: transform, opacity;
 }
 
 .win[hidden] {
   display: none;
 }
 
+/* Perfectly flat at rest so that text stays sharp */
 .win.is-open {
   opacity: 1;
-  transform: translate3d(var(--win-x), var(--win-y), 0) scale(1) translateY(0);
+  transform: translate3d(var(--win-x), var(--win-y), 0);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    width 280ms var(--ease-out),
+    height 280ms var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+
+.win.is-open.is-entering {
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 520ms cubic-bezier(.3, .7, .2, 1),
+    box-shadow var(--dur-1) var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.win.is-open.is-tilting {
+  transform: translate3d(var(--win-x), var(--win-y), 0)
+    perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: box-shadow var(--dur-1) var(--ease-out);
+  will-change: transform;
 }
 
 .win.is-closing {
   opacity: 0;
-  transform: translate3d(var(--win-x), var(--win-y), 0) scale(.95) translateY(8px);
+  transform: translate3d(var(--win-x), var(--win-y), 0)
+    perspective(1200px) translateZ(-110px) rotateX(9deg);
   pointer-events: none;
   transition:
-    opacity 180ms var(--ease-out),
-    transform 220ms var(--ease-out);
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out);
+  will-change: transform, opacity;
 }
 
+/* Reverse of the opening: falls back into the Dock icon (Dock pose) */
 .win.is-minimizing {
-  opacity: 0;
-  transform: translate3d(calc(var(--win-x) + var(--win-mx)), calc(var(--win-y) + var(--win-my)), 0) scale(.22);
   pointer-events: none;
   transition:
-    opacity 220ms var(--ease-in-out),
-    transform 260ms var(--ease-in-out);
+    opacity 180ms linear 200ms,
+    transform 380ms var(--ease-in-out);
+  will-change: transform, opacity;
 }
 
 .win.is-dragging {
@@ -239,16 +265,21 @@
     max-width: calc(100vw - 20px);
     max-height: calc(100svh - var(--header-h) - 28px);
     border-radius: 14px;
-    transform: translate3d(-50%, 16px, 0) scale(.97);
+    transform: translate3d(-50%, 48px, 0) perspective(1200px) rotateX(9deg);
+    transform-origin: 50% 100%;
   }
 
   .win.is-open {
-    transform: translate3d(-50%, 0, 0) scale(1);
+    transform: translate3d(-50%, 0, 0);
   }
 
   .win.is-closing,
   .win.is-minimizing {
-    transform: translate3d(-50%, 22px, 0) scale(.96);
+    opacity: 0;
+    transform: translate3d(-50%, 36px, 0) perspective(1200px) rotateX(7deg);
+    transition:
+      opacity 220ms var(--ease-out),
+      transform 260ms var(--ease-out);
   }
 
   .win__bar {

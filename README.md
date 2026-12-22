@@ -6,6 +6,14 @@ Portfolio of **lincy**, first-year student in the Grande École Programme at Epi
 
 A short, black & white one-page site with a bit of macOS DNA: a Dock for navigation, Terminal and Preview (résumé) opening as real floating windows, and a Photos app with a full-screen viewer.
 
+### In depth
+
+- **Hero**: the photo is re-projected in a WebGL2 shader from a depth map (`lincy-nyc-depth.webp`): parallax on pointer, walk-in on scroll, near-to-far reveal on load, and a lamp under the cursor.
+- **The long take**: on scroll, the street breaks into about 130,000 particles that rebuild the project's glass vial, and back again when you scroll up.
+- **Project**: a live glass vial (lathe geometry, liquid springs, analytic studio lighting) you can drag to spin.
+- **Photos**: a Cover Flow view next to the grid. **Contact**: a business card to throw around. **Terminal**: try `donut`.
+- Everything is hand-written, with no 3D library, and falls back to the still version without WebGL2 or with reduced motion.
+
 ## Stack
 
 - Vanilla HTML, CSS and JavaScript (ES modules). No framework, no build step, no external requests.
@@ -19,7 +27,7 @@ A short, black & white one-page site with a bit of macOS DNA: a Dock for navigat
 site/            the website (deployed as is)
   index.html
   css/           tokens, base, page and one file per component
-  js/            main.js, page.js, content.js (all copy, FR/EN), core/ helpers, sections/ components
+  js/            main.js, page.js, content.js (all copy, FR/EN), core/ helpers, gl/ WebGL2 kit, sections/ components
   assets/        fonts, images, résumé PDFs
 cv/              résumé generator (FR / EN / DE) → site/assets/cv/*.pdf
 ```

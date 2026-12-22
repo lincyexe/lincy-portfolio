@@ -8,6 +8,7 @@
 import { h, s } from '../core/dom.js';
 import { tr, onLang, bindAttr } from '../core/i18n.js';
 import { reduced, clamp } from '../core/motion.js';
+import { createCoverFlow } from './coverflow.js';
 
 const PRIMARY_MANIFEST = 'assets/img/photos/photos.json';
 const FALLBACK_MANIFEST = 'assets/photos/photos.json';
@@ -19,6 +20,9 @@ const COPY = {
   prev: { fr: 'Photo précédente', en: 'Previous photo' },
   next: { fr: 'Photo suivante', en: 'Next photo' },
   scrubber: { fr: 'Vignettes des photos', en: 'Photo thumbnails' },
+  viewMode: { fr: 'Mode d’affichage', en: 'View mode' },
+  viewCoverFlow: { fr: 'Vue Cover Flow', en: 'Cover Flow view' },
+  viewGrid: { fr: 'Vue grille', en: 'Grid view' },
 };
 
 const CARD_SIZES = '(max-width: 599px) 46vw, (max-width: 899px) 30vw, 190px';
@@ -645,27 +649,40 @@ function createViewer(photos, getCardFrame, getCardButton) {
    Section Initialization
    ========================================================================== */
 
-/* Mounted inside the macOS "Photos" window (windows.js). */
-export async function mount(bodyEl) {
-  bodyEl.classList.add('photos-win');
-  const scroller = h('div.photos-win__scroll');
-  bodyEl.append(scroller);
-  await init(scroller);
-  scroller.querySelectorAll('[data-reveal]').forEach((el, i) => {
-    el.style.setProperty('--d', `${Math.min(i, 9) * 40}ms`);
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
-  });
-  return {};
+function makeCoverFlowIcon() {
+  return s('svg', {
+    viewBox: '0 0 18 14',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '1.4',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  },
+    s('rect', { x: '6', y: '2', width: '6', height: '10', rx: '1.2' }),
+    s('path', { d: 'M3.5 3.4v7.2M1.4 4.8v4.4M14.5 3.4v7.2M16.6 4.8v4.4' }),
+  );
 }
 
-export async function init(root) {
-  if (!root) return;
+function makeGridIcon() {
+  return s('svg', {
+    viewBox: '0 0 18 14',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-width': '1.4',
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+    'aria-hidden': 'true',
+  },
+    s('rect', { x: '2.5', y: '1.75', width: '5.2', height: '4.4', rx: '1' }),
+    s('rect', { x: '10.3', y: '1.75', width: '5.2', height: '4.4', rx: '1' }),
+    s('rect', { x: '2.5', y: '7.85', width: '5.2', height: '4.4', rx: '1' }),
+    s('rect', { x: '10.3', y: '7.85', width: '5.2', height: '4.4', rx: '1' }),
+  );
+}
 
-  const photos = await loadPhotos();
-  if (!photos.length) return;
-
+function buildGrid(photos, onOpenPhoto) {
   const cardRecords = [];
-  let viewer = null;
 
   const grid = h('div.photos-grid', {
     role: 'group',
@@ -701,7 +718,7 @@ export async function init(root) {
         en: `Open photo ${idx + 1} of ${photos.length}: ${photo.alt.en}`,
       },
       on: {
-        click: () => viewer?.open(idx, btn),
+        click: () => onOpenPhoto(idx, btn),
       },
     }, frame);
 
@@ -710,6 +727,121 @@ export async function init(root) {
     cardRecords.push({ btn, frame });
   });
 
+  return { grid, cardRecords };
+}
+
+/* Mounted inside the macOS "Photos" window (windows.js). */
+export async function mount(bodyEl) {
+  bodyEl.classList.add('photos-win');
+
+  const photos = await loadPhotos();
+  if (!photos.length) return {};
+
+  let view = reduced() ? 'grid' : 'coverflow';
+  let viewer = null;
+  let needsIntro = true;
+  let gridRevealed = false;
+
+  const segThumb = h('span.photos-seg__thumb', { 'aria-hidden': 'true' });
+  const cfBtn = h('button.photos-seg__btn', {
+    type: 'button',
+    'aria-pressed': String(view === 'coverflow'),
+    'i18n:aria-label': COPY.viewCoverFlow,
+    on: { click: () => setView('coverflow') },
+  }, makeCoverFlowIcon());
+  const gridBtn = h('button.photos-seg__btn', {
+    type: 'button',
+    'aria-pressed': String(view === 'grid'),
+    'i18n:aria-label': COPY.viewGrid,
+    on: { click: () => setView('grid') },
+  }, makeGridIcon());
+
+  const seg = h('div.photos-seg', {
+    role: 'group',
+    'i18n:aria-label': COPY.viewMode,
+  }, segThumb, cfBtn, gridBtn);
+
+  const topBar = h('div.photos-win__top', {}, seg);
+
+  const coverflow = createCoverFlow({
+    photos,
+    buildPicture,
+    markWhenLoaded,
+    onOpenPhoto: (idx, trigger) => viewer?.open(idx, trigger),
+  });
+
+  const { grid, cardRecords } = buildGrid(photos, (idx, btn) => viewer?.open(idx, btn));
+  const scroller = h('div.photos-win__scroll', {}, grid);
+
+  bodyEl.append(topBar, coverflow.el, scroller);
+
+  viewer = createViewer(
+    photos,
+    (idx) => (view === 'coverflow' ? coverflow.getFrame(idx) : cardRecords[idx]?.frame || null),
+    (idx) => (view === 'coverflow' ? coverflow.getButton(idx) : cardRecords[idx]?.btn || null),
+  );
+
+  function revealGrid() {
+    if (gridRevealed) return;
+    gridRevealed = true;
+    const cards = scroller.querySelectorAll('[data-reveal]');
+    if (reduced()) {
+      cards.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    cards.forEach((el, i) => {
+      el.style.setProperty('--d', `${Math.min(i, 9) * 36}ms`);
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+    });
+  }
+
+  function setView(next, { fromOpen = false } = {}) {
+    view = next;
+    const isCf = view === 'coverflow';
+    seg.style.setProperty('--seg-i', isCf ? '0' : '1');
+    cfBtn.setAttribute('aria-pressed', String(isCf));
+    gridBtn.setAttribute('aria-pressed', String(!isCf));
+    coverflow.el.hidden = !isCf;
+    scroller.hidden = isCf;
+
+    if (isCf) {
+      if (fromOpen && needsIntro) {
+        needsIntro = false;
+        coverflow.playIntro();
+      } else {
+        coverflow.resize();
+      }
+    } else {
+      revealGrid();
+    }
+  }
+
+  // Initial hidden/visible state before window becomes visible
+  seg.style.setProperty('--seg-i', view === 'coverflow' ? '0' : '1');
+  coverflow.el.hidden = view !== 'coverflow';
+  scroller.hidden = view === 'coverflow';
+
+  window.addEventListener('window:state', (e) => {
+    if (e.detail?.id === 'photos' && (!e.detail.open || e.detail.minimized)) {
+      needsIntro = true;
+    }
+  });
+
+  return {
+    onOpen() {
+      setView(view, { fromOpen: true });
+    },
+  };
+}
+
+export async function init(root) {
+  if (!root) return;
+
+  const photos = await loadPhotos();
+  if (!photos.length) return;
+
+  let viewer = null;
+  const { grid, cardRecords } = buildGrid(photos, (idx, btn) => viewer?.open(idx, btn));
   root.append(grid);
 
   viewer = createViewer(

@@ -233,7 +233,11 @@ function initIntro() {
   const titleEl = document.getElementById('intro-title');
   if (titleEl) {
     splitWords(titleEl, tr(INTRO.headline));
-    onLang(() => splitWords(titleEl, tr(INTRO.headline)));
+    onLang(() => {
+      titleEl.classList.remove('is-in');
+      splitWords(titleEl, tr(INTRO.headline));
+      requestAnimationFrame(() => requestAnimationFrame(() => titleEl.classList.add('is-in')));
+    });
     // Trigger crisp cascade immediately on load
     requestAnimationFrame(() => requestAnimationFrame(() => titleEl.classList.add('is-in')));
   }
@@ -244,11 +248,31 @@ function initIntro() {
   if (img) bindAttr(img, 'alt', INTRO.portraitAlt);
   if (hero) {
     const show = () => requestAnimationFrame(() => hero.classList.add('is-in'));
-    if (!img || img.complete) show();
+    const photo = document.getElementById('hero-portrait');
+    // Depth version of the print (WebGL); the plain <img> develops instead when it cannot run.
+    const develop = async () => {
+      if (!reduced() && img?.naturalWidth && photo) {
+        try {
+          const { init } = await import('./sections/hero3d.js');
+          if (await init({ hero, photo, img })) {
+            // the long take: street → particles → vial
+            const { createFlight } = await import('./sections/flight.js');
+            const { stage } = await import('./gl/stage.js');
+            const link = () => { try { createFlight(); } catch (err) { console.warn('[flight] skipped', err); } };
+            if (stage.vial) link(); else window.addEventListener('vial:ready', link, { once: true });
+            window.dispatchEvent(new Event('hero:ready'));
+          }
+        } catch (err) {
+          hero.classList.remove('is-gl');
+          console.warn('[hero3d] fallback to the still print', err);
+        }
+      }
+      show();
+    };
+    if (!img || img.complete) develop();
     else {
-      img.addEventListener('load', show, { once: true });
+      img.addEventListener('load', develop, { once: true });
       img.addEventListener('error', show, { once: true });
-      setTimeout(show, 1200);
     }
     const header = document.getElementById('site-header');
     const syncHeader = () => {
@@ -303,8 +327,8 @@ function initParcours() {
   const root = document.getElementById('parcours-root');
   if (!root) return;
 
-  const list = h('div.parcours-list', {}, BACKGROUND.rows.map((r) =>
-    h('div.parcours-row', {},
+  const list = h('div.parcours-list', { 'data-stagger': '' }, BACKGROUND.rows.map((r) =>
+    h('div.parcours-row', { 'data-reveal': 'fold' },
       h('span.parcours-row__date.mono', { text: r.date }),
       h('div.parcours-row__main', {},
         h('span.parcours-row__title', { text: r.title }),
@@ -313,8 +337,8 @@ function initParcours() {
     ),
   ));
 
-  const cols = h('div.parcours-cols', {}, BACKGROUND.cols.map((c) =>
-    h('div.parcours-col', {},
+  const cols = h('div.parcours-cols', { 'data-stagger': '' }, BACKGROUND.cols.map((c) =>
+    h('div.parcours-col', { 'data-reveal': 'fold' },
       h('h3.label', { text: c.label }),
       h('p.parcours-col__text', { text: c.text }),
     ),
@@ -367,11 +391,16 @@ function initContact() {
     h('button.link-line', { type: 'button', text: CONTACT.terminal, on: { click: () => openWindow('terminal') } }),
   );
 
+  const slot = h('div.contact-card');
   root.replaceChildren(h('div.contact-body', {},
     h('p.contact-lead', { text: CONTACT.lead }),
     emailBtn,
     links,
-  ));
+  ), slot);
+
+  import('./sections/card.js')
+    .then(({ createCard }) => slot.append(createCard()))
+    .catch((err) => { slot.remove(); console.warn('[card] skipped', err); });
 }
 
 export function initPage() {

@@ -1,0 +1,407 @@
+/* Lincy v4 — interactive 3D Swiss business card for the Contact section. */
+
+.bcard {
+  /* Light theme defaults: crisp white recto, inverted near-black verso */
+  --c-bg: #FFFFFF;
+  --c-border: rgba(10, 10, 10, .14);
+  --c-rim: rgba(255, 255, 255, .92);
+  --c-fg: #0A0A0A;
+  --c-fg-2: #525252;
+  --c-fg-3: #6B6B6B;
+  --c-sheen: rgba(255, 255, 255, .86);
+  --c-sheen-edge: rgba(10, 10, 10, .055);
+
+  --b-bg: #0D0D0D;
+  --b-border: rgba(244, 244, 244, .14);
+  --b-rim: rgba(255, 255, 255, .07);
+  --b-fg: #F4F4F4;
+  --b-fg-2: #A3A3A3;
+  --b-fg-3: #8A8A8A;
+  --b-line: rgba(244, 244, 244, .14);
+  --b-mark: rgba(244, 244, 244, .52);
+  --b-sheen: rgba(255, 255, 255, .13);
+
+  /* Duplex laminated edge: light front half + dark back half */
+  --edge-front: #DFDFDF;
+  --edge-mid: #787878;
+  --edge-back: #202020;
+
+  --shadow-color: rgba(10, 10, 10, .24);
+  --shadow-core: rgba(10, 10, 10, .16);
+  --card-r: 4px;
+
+  position: relative;
+  width: min(320px, 100%);
+  min-width: 240px;
+  max-width: 100%;
+  flex: 0 1 320px;
+  padding-bottom: 22px;
+  perspective: 1100px;
+  perspective-origin: 50% 48%;
+  opacity: var(--op, 1);
+}
+
+:root[data-theme="dark"] .bcard {
+  /* Dark theme: near-black recto, inverted white paper verso */
+  --c-bg: #141414;
+  --c-border: rgba(244, 244, 244, .17);
+  --c-rim: rgba(255, 255, 255, .08);
+  --c-fg: #F4F4F4;
+  --c-fg-2: #A6A6A6;
+  --c-fg-3: #8F8F8F;
+  --c-sheen: rgba(255, 255, 255, .14);
+  --c-sheen-edge: rgba(255, 255, 255, .03);
+
+  --b-bg: #F4F4F4;
+  --b-border: rgba(10, 10, 10, .14);
+  --b-rim: rgba(255, 255, 255, .9);
+  --b-fg: #0A0A0A;
+  --b-fg-2: #525252;
+  --b-fg-3: #6B6B6B;
+  --b-line: rgba(10, 10, 10, .14);
+  --b-mark: rgba(10, 10, 10, .48);
+  --b-sheen: rgba(255, 255, 255, .58);
+
+  --edge-front: #2A2A2A;
+  --edge-mid: #8A8A8A;
+  --edge-back: #E0E0E0;
+
+  --shadow-color: rgba(0, 0, 0, .72);
+  --shadow-core: rgba(0, 0, 0, .52);
+}
+
+/* ---------- Ground shadow (transform & opacity only) ---------- */
+.bcard__shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 4px;
+  height: 28px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    var(--shadow-color) 0%,
+    var(--shadow-core) 42%,
+    transparent 74%
+  );
+  filter: blur(11px);
+  transform: translate3d(var(--sx, 0px), var(--sy, 4px), 0) scale(var(--ssx, 1), var(--ssy, 1));
+  opacity: var(--so, .65);
+  will-change: transform, opacity;
+}
+
+/* ---------- Interactive button hit target ---------- */
+.bcard__hit {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 85 / 55;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--card-r);
+  transform-style: preserve-3d;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.bcard.is-dragging .bcard__hit {
+  cursor: grabbing;
+}
+.bcard__hit:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ---------- 3D rotating body ---------- */
+.bcard__body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform:
+    translate3d(0, var(--ty, 0px), 0)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  will-change: transform;
+}
+
+/* ---------- Stacked edge thickness layers (translateZ) ---------- */
+.bcard__slice {
+  position: absolute;
+  inset: .75px;
+  display: block;
+  border-radius: calc(var(--card-r) - .5px);
+  pointer-events: none;
+  background: var(--edge-mid);
+}
+.bcard__slice--1 { transform: translateZ(2px);   background: var(--edge-front); }
+.bcard__slice--2 { transform: translateZ(1.5px); background: var(--edge-front); }
+.bcard__slice--3 { transform: translateZ(1px);   background: var(--edge-front); }
+.bcard__slice--4 { transform: translateZ(0.5px); background: var(--edge-front); }
+.bcard__slice--5 { transform: translateZ(0px);   background: var(--edge-mid); }
+.bcard__slice--6 { transform: translateZ(-0.5px); background: var(--edge-back); }
+.bcard__slice--7 { transform: translateZ(-1px);   background: var(--edge-back); }
+.bcard__slice--8 { transform: translateZ(-1.5px); background: var(--edge-back); }
+.bcard__slice--9 { transform: translateZ(-2px);   background: var(--edge-back); }
+
+/* Vertical side rails bridging the Z-stack so pure 90-degree edge views stay solid */
+.bcard__edge {
+  position: absolute;
+  top: var(--card-r);
+  bottom: var(--card-r);
+  width: 4.2px;
+  display: block;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    var(--edge-back) 0%,
+    var(--edge-back) 46%,
+    var(--edge-mid) 50%,
+    var(--edge-front) 54%,
+    var(--edge-front) 100%
+  );
+}
+.bcard__edge--right {
+  right: -1.35px;
+  transform: rotateY(90deg);
+}
+.bcard__edge--left {
+  left: -1.35px;
+  transform: rotateY(-90deg);
+}
+
+/* ---------- Shared face styling ---------- */
+.bcard__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--card-r);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  text-align: left;
+}
+
+/* Specular sheen: glides via transform & opacity only */
+.bcard__sheen {
+  position: absolute;
+  inset: -75%;
+  display: block;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ---------- Recto (front face) ---------- */
+.bcard__face--front {
+  padding: 20px 22px;
+  background: var(--c-bg);
+  color: var(--c-fg);
+  border: 1px solid var(--c-border);
+  box-shadow: inset 0 1px 0 var(--c-rim);
+  transform: translateZ(2.4px);
+}
+
+.bcard__sheen--front {
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    var(--c-sheen-edge) 43%,
+    var(--c-sheen) 50%,
+    var(--c-sheen-edge) 57%,
+    transparent 66%
+  );
+  transform: translate3d(var(--gxf, 0%), var(--gyf, 0%), 0);
+  opacity: var(--gof, .22);
+}
+
+.bcard__top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bcard__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1;
+  color: var(--c-fg);
+}
+
+.bcard__cursor {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  background: var(--c-fg);
+  border-radius: 1px;
+}
+.bcard.is-active .bcard__cursor {
+  animation: bcard-blink 1.15s steps(2, start) infinite;
+}
+@keyframes bcard-blink {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.bcard__status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bcard__k {
+  color: var(--c-fg-3);
+}
+.bcard__v {
+  color: var(--c-fg);
+  font-weight: 500;
+}
+
+.bcard__bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bcard__role {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -.012em;
+  line-height: 1.3;
+  color: var(--c-fg);
+}
+.bcard__school {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--c-fg-2);
+}
+
+/* ---------- Verso (back face, inverted palette) ---------- */
+.bcard__face--back {
+  padding: 24px;
+  background: var(--b-bg);
+  color: var(--b-fg);
+  border: 1px solid var(--b-border);
+  box-shadow: inset 0 1px 0 var(--b-rim);
+  transform: rotateY(180deg) translateZ(2.4px);
+}
+
+.bcard__sheen--back {
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    var(--b-sheen) 50%,
+    transparent 66%
+  );
+  transform: translate3d(var(--gxb, 0%), var(--gyb, 0%), 0);
+  opacity: var(--gob, .22);
+}
+
+/* Registration hairlines & crop marks (same visual grammar as .hero__mark) */
+.bcard__frame {
+  position: absolute;
+  inset: 13px;
+  display: block;
+  border: 1px solid var(--b-line);
+  pointer-events: none;
+}
+.bcard__mark {
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 9px;
+}
+.bcard__mark::before,
+.bcard__mark::after {
+  content: "";
+  position: absolute;
+  background: var(--b-mark);
+}
+.bcard__mark::before { left: 4px; top: 0; width: 1px; height: 100%; }
+.bcard__mark::after  { top: 4px; left: 0; height: 1px; width: 100%; }
+.bcard__mark--tl { top: -5px; left: -5px; }
+.bcard__mark--tr { top: -5px; right: -5px; }
+.bcard__mark--bl { bottom: -5px; left: -5px; }
+.bcard__mark--br { bottom: -5px; right: -5px; }
+
+.bcard__back-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.bcard__line {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  color: var(--b-fg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bcard__line--muted {
+  font-weight: 400;
+  color: var(--b-fg-2);
+}
+
+.bcard__back-foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 1px solid var(--b-line);
+}
+.bcard__coords {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: .1em;
+  color: var(--b-fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Compact viewport adjustments ---------- */
+@media (max-width: 399px) {
+  .bcard__face--front { padding: 17px 18px; }
+  .bcard__face--back  { padding: 20px; }
+  .bcard__frame { inset: 11px; }
+  .bcard__line { font-size: 10.5px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bcard.is-active .bcard__cursor { animation: none; }
+  .bcard__body,
+  .bcard__sheen,
+  .bcard__shadow { will-change: auto; }
+}
