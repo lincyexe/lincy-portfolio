@@ -22,6 +22,7 @@ await Promise.allSettled([
 ]);
 // Après project.js, qui remplace le contenu de #project-root
 await mount('./sections/trois-points.js', document.getElementById('project-root'), 'trois-points');
+await mount('./sections/constat.js', document.getElementById('project-root'), 'constat');
 
 reveal(document);
 initScrollspy();

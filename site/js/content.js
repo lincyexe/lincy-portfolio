@@ -195,6 +195,28 @@ export const TROIS_POINTS = {
   },
 };
 
+export const CONSTAT = {
+  title: { fr: 'Constat', en: 'Constat' },
+  windowTitle: { fr: 'Constat — rapport d’exemple', en: 'Constat — sample report' },
+  href: 'https://constat-web.pages.dev/',
+  repo: 'https://github.com/lincyexe/constat',
+  summary: {
+    fr: 'Tapez l’adresse d’un site : Constat le note sur 100 et explique à son propriétaire, sans jargon, les 3 choses à corriger d’abord. 28 vérifications, un rapport PDF, aucune inscription. Construit avec des agents IA (Claude et Gemini) que j’ai dirigés.',
+    en: 'Enter a website address: Constat scores it out of 100 and tells its owner, in plain French, the 3 things to fix first. 28 checks, a PDF report, no sign-up. Built with AI agents (Claude and Gemini) under my direction.',
+  },
+  stack: 'JavaScript · Cloudflare Pages',
+  open: { fr: 'Essayer l’outil', en: 'Try the tool' },
+  code: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
+  shot: {
+    webp: 'assets/img/constat/rapport-800.webp 800w, assets/img/constat/rapport-1280.webp 1280w',
+    jpg: 'assets/img/constat/rapport-1280.webp',
+    alt: {
+      fr: 'Rapport de Constat pour un commerce fictif : note de 64 sur 100, trois priorités et un croquis de la page',
+      en: 'Constat report for a fictional shop: a score of 64 out of 100, three priorities and a sketch of the page',
+    },
+  },
+};
+
 export const PHOTOS_META = {
   label: { fr: '02 / Photos', en: '02 / Photos' },
   count: { fr: '10 clichés', en: '10 frames' },

@@ -324,6 +324,11 @@ export function mount(bodyEl, ctx = {}) {
           fr: '30 saisons de tirs NBA sur un terrain en 3D — Python, pandas, WebGL2.',
           en: '30 seasons of NBA shots on a 3D court — Python, pandas, WebGL2.',
         })),
+        line('Constat', 'term__strong'),
+        line(tr({
+          fr: 'Audit de sites web expliqué sans jargon aux petits commerces — JavaScript, Cloudflare Pages Functions.',
+          en: 'Website audits explained in plain words to small shops — JavaScript, Cloudflare Pages Functions.',
+        })),
         line([dim('→ '), cmdBtn('open projet')]),
       );
     },
