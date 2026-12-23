@@ -1,0 +1,22 @@
+/* Lincy — page Mentions légales : une colonne de texte, une langue à la fois. */
+html:not([lang="en"]) [data-only="en"],
+html[lang="en"] [data-only="fr"] { display: none; }
+
+.legal { padding-block: calc(var(--header-h) + clamp(36px, 6vw, 72px)) 72px; }
+.legal__text { max-width: 640px; }
+.legal h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 600; line-height: 1.1; letter-spacing: var(--track-tight); }
+.legal h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--fs-title); font-weight: 600; scroll-margin-top: calc(var(--header-h) + 12px); }
+.legal p, .legal li { color: var(--fg-2); }
+.legal strong { color: var(--fg); font-weight: 500; }
+.legal h2 + p, .legal h2 + ul { margin-top: 8px; }
+.legal ul { padding-left: 18px; }
+.legal li + li { margin-top: 8px; }
+.legal__lead { margin-top: 14px; font-size: 17px; }
+.legal a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.legal a:hover { text-decoration-color: currentColor; }
+.legal__back { margin-top: 40px; }
+
+.legal-lang { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-3); }
+.legal-lang a { padding: 8px 4px; color: var(--fg-3); }
+html:not([lang="en"]) .legal-lang [lang="fr"],
+html[lang="en"] .legal-lang [lang="en"] { color: var(--fg); font-weight: 600; }

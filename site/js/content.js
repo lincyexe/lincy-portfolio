@@ -304,4 +304,6 @@ export const CONTACT = {
 export const FOOTER = {
   copy: '© 2026 lincy',
   place: `${PROFILE.coords} · ${PROFILE.city}`,
+  legal: { fr: 'Mentions légales', en: 'Legal notice' },
+  privacy: { fr: 'Confidentialité', en: 'Privacy' },
 };

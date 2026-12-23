@@ -3,7 +3,7 @@
 import { h, toast } from './core/dom.js';
 import { getLang, setLang, onLang, tr, bindText, bindAttr } from './core/i18n.js';
 import { splitWords, reduced } from './core/motion.js';
-import { PROFILE, UI, INTRO, PROJECT, PHOTOS_META, BACKGROUND, CONTACT } from './content.js';
+import { PROFILE, UI, INTRO, PROJECT, PHOTOS_META, BACKGROUND, CONTACT, FOOTER } from './content.js';
 
 const VALID_ICONS = new Set(['finder', 'mail', 'notes', 'photos', 'preview', 'terminal']);
 
@@ -221,11 +221,16 @@ function bindStaticCopy() {
     'photos.count': PHOTOS_META.count,
     'bg.label': BACKGROUND.label,
     'contact.label': CONTACT.label,
+    'footer.legal': FOOTER.legal,
+    'footer.privacy': FOOTER.privacy,
   };
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const entry = MAP[el.dataset.i18n];
     if (entry) bindText(el, entry);
   });
+  // Chaque langue a sa propre ancre sur la page des mentions légales.
+  const privacy = document.querySelector('[data-i18n="footer.privacy"]');
+  if (privacy) bindAttr(privacy, 'href', { fr: 'mentions-legales#confidentialite', en: 'mentions-legales#privacy' });
 }
 
 /* ---------- Intro ---------- */

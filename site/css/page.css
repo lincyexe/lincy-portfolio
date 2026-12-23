@@ -286,6 +286,9 @@
   gap: 8px 16px;
 }
 
+.site-footer__legal a { display: inline-block; padding-block: 6px; }
+.site-footer__legal a:hover { color: var(--fg); }
+
 /* ---------- macOS-style monochrome toast ---------- */
 .toast-stack {
   position: fixed;
