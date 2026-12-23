@@ -92,9 +92,9 @@ export const PROJECT = {
   },
   shots: [
     {
-      avif: 'assets/img/pharmalincy/frame-01-800.avif 800w, assets/img/pharmalincy/frame-01.avif 1280w',
-      webp: 'assets/img/pharmalincy/frame-01-800.webp 800w, assets/img/pharmalincy/frame-01.webp 1280w',
-      jpg: 'assets/img/pharmalincy/frame-01-1200.jpg',
+      avif: 'assets/img/pharmalincy/v3-vial-800.avif 800w, assets/img/pharmalincy/v3-vial.avif 1600w',
+      webp: 'assets/img/pharmalincy/v3-vial-800.webp 800w, assets/img/pharmalincy/v3-vial.webp 1600w',
+      jpg: 'assets/img/pharmalincy/v3-vial-1200.jpg',
       alt: {
         fr: 'PharmaLincy : fiole en verre 3D générée en code',
         en: 'PharmaLincy: 3D glass vial generated in code',
@@ -105,29 +105,42 @@ export const PROJECT = {
       },
     },
     {
-      avif: 'assets/img/pharmalincy/frame-05-800.avif 800w, assets/img/pharmalincy/frame-05.avif 1280w',
-      webp: 'assets/img/pharmalincy/frame-05-800.webp 800w, assets/img/pharmalincy/frame-05.webp 1280w',
-      jpg: 'assets/img/pharmalincy/frame-05.webp',
+      avif: 'assets/img/pharmalincy/v3-skin-800.avif 800w, assets/img/pharmalincy/v3-skin.avif 1600w',
+      webp: 'assets/img/pharmalincy/v3-skin-800.webp 800w, assets/img/pharmalincy/v3-skin.webp 1600w',
+      jpg: 'assets/img/pharmalincy/v3-skin.webp',
       alt: {
-        fr: 'PharmaLincy : scène moléculaire IL-17A en Three.js',
-        en: 'PharmaLincy: IL-17A molecular scene in Three.js',
+        fr: 'PharmaLincy : coupe de peau 3D : une plaque de psoriasis',
+        en: 'PharmaLincy: 3D skin cross-section: a psoriasis plaque',
       },
       caption: {
-        fr: 'Scène moléculaire IL-17A en Three.js',
-        en: 'IL-17A molecular scene in Three.js',
+        fr: 'Coupe de peau 3D : une plaque de psoriasis',
+        en: '3D skin cross-section: a psoriasis plaque',
       },
     },
     {
-      avif: 'assets/img/pharmalincy/frame-06-800.avif 800w, assets/img/pharmalincy/frame-06.avif 1280w',
-      webp: 'assets/img/pharmalincy/frame-06-800.webp 800w, assets/img/pharmalincy/frame-06.webp 1280w',
-      jpg: 'assets/img/pharmalincy/frame-06.webp',
+      avif: 'assets/img/pharmalincy/v3-antibody-800.avif 800w, assets/img/pharmalincy/v3-antibody.avif 1600w',
+      webp: 'assets/img/pharmalincy/v3-antibody-800.webp 800w, assets/img/pharmalincy/v3-antibody.webp 1600w',
+      jpg: 'assets/img/pharmalincy/v3-antibody.webp',
       alt: {
-        fr: 'PharmaLincy : graphique interactif des déclarations OpenFDA',
-        en: 'PharmaLincy: interactive chart of OpenFDA reports',
+        fr: 'PharmaLincy : l’anticorps fixé sur l’IL-17A, d’après de vraies structures',
+        en: 'PharmaLincy: the antibody bound to IL-17A, from real structures',
       },
       caption: {
-        fr: 'Graphique interactif des déclarations OpenFDA',
-        en: 'Interactive chart of OpenFDA reports',
+        fr: 'L’anticorps fixé sur l’IL-17A',
+        en: 'The antibody bound to IL-17A',
+      },
+    },
+    {
+      avif: 'assets/img/pharmalincy/v3-results-800.avif 800w, assets/img/pharmalincy/v3-results.avif 1600w',
+      webp: 'assets/img/pharmalincy/v3-results-800.webp 800w, assets/img/pharmalincy/v3-results.webp 1600w',
+      jpg: 'assets/img/pharmalincy/v3-results.webp',
+      alt: {
+        fr: 'PharmaLincy : résultats de l’essai ERASURE en graphique interactif',
+        en: 'PharmaLincy: ERASURE trial results in an interactive chart',
+      },
+      caption: {
+        fr: 'Résultats de l’essai ERASURE',
+        en: 'ERASURE trial results',
       },
     },
   ],
@@ -142,8 +155,8 @@ export const PROJECT = {
     {
       k: { fr: 'Vitrine', en: 'Showcase' },
       v: {
-        fr: 'Scène Three.js (tous les modèles 3D sont générés en code) et 7 graphiques interactifs en D3.',
-        en: 'Three.js scene (all 3D models generated in code) and 7 interactive D3 charts.',
+        fr: 'Scène Three.js avec de vraies structures de protéines (Protein Data Bank) et 9 graphiques interactifs en D3.',
+        en: 'Three.js scene with real protein structures (Protein Data Bank) and 9 interactive D3 charts.',
       },
     },
     {

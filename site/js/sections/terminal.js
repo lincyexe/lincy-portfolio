@@ -308,8 +308,8 @@ export function mount(bodyEl, ctx = {}) {
           en: 'Completed (6 of 6 steps): analysing public health data around Cosentyx® (psoriasis) — Python, pandas, OpenFDA, ClinicalTrials.gov and Open Medic.',
         })),
         line(tr({
-          fr: 'Site vitrine 3D en Three.js et D3, avec 7 graphiques interactifs. Tous les modèles 3D sont générés en code.',
-          en: '3D showcase site built with Three.js and D3, featuring 7 interactive charts. All 3D models are generated in code.',
+          fr: 'Site vitrine 3D en Three.js et D3, avec 9 graphiques interactifs et de vraies structures de protéines.',
+          en: '3D showcase site built with Three.js and D3, featuring 9 interactive charts and real protein structures.',
         })),
         line(tr({
           fr: 'Règle du projet : « séparer ce que les données montrent de ce qu’elles prouvent ».',
