@@ -52,7 +52,7 @@ export const INTRO = {
 };
 
 export const PROJECT = {
-  label: { fr: '01 / Projet', en: '01 / Project' },
+  label: { fr: '01 / Projets', en: '01 / Projects' },
   statusMeta: { fr: 'En cours', en: 'In progress' },
   title: 'PharmaLincy',
   stage: { fr: 'Étape 2 / 6', en: 'Stage 2 / 6' },
@@ -155,6 +155,28 @@ export const PROJECT = {
   disclaimer: {
     fr: 'Projet étudiant indépendant, non affilié à Novartis. Ceci n’est pas un conseil médical.',
     en: 'Independent student project, not affiliated with Novartis. Not medical advice.',
+  },
+};
+
+export const TROIS_POINTS = {
+  title: { fr: 'La révolution du 3\u00a0points', en: 'The 3-point revolution' },
+  windowTitle: { fr: 'La révolution du 3 points', en: 'The 3-point revolution' },
+  href: 'https://trois-points.pages.dev/',
+  repo: 'https://github.com/lincyexe/trois-points',
+  summary: {
+    fr: '30 saisons et 5,9 millions de tirs NBA sur un terrain en 3D. On y voit le tir à 3 points passer de 16 % à plus de 40 % des tirs. Construit avec des agents IA (Claude et Gemini) que j’ai dirigés.',
+    en: '30 seasons and 5.9 million NBA shots on a 3D court. Watch the three-pointer grow from 16% to over 40% of all shots. Built with AI agents (Claude and Gemini) under my direction.',
+  },
+  stack: 'Python · pandas · WebGL2',
+  open: { fr: 'Ouvrir le projet', en: 'Open the project' },
+  code: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
+  shot: {
+    webp: 'assets/img/trois-points/stage-800.webp 800w, assets/img/trois-points/stage-1280.webp 1280w',
+    jpg: 'assets/img/trois-points/stage-1280.webp',
+    alt: {
+      fr: 'Demi-terrain en 3D : les colonnes orange des tirs à 3 points forment un arc',
+      en: '3D half court: orange columns of three-pointers form an arc',
+    },
   },
 };
 

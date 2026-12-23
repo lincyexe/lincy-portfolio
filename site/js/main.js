@@ -20,6 +20,8 @@ await Promise.allSettled([
   mount('./sections/dock.js', document.querySelector('[data-section="dock"]'), 'dock'),
   mount('./sections/windows.js', document.body, 'windows'),
 ]);
+// Après project.js, qui remplace le contenu de #project-root
+await mount('./sections/trois-points.js', document.getElementById('project-root'), 'trois-points');
 
 reveal(document);
 initScrollspy();

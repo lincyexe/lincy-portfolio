@@ -319,6 +319,11 @@ export function mount(bodyEl, ctx = {}) {
           fr: 'Projet étudiant indépendant, non affilié à Novartis. Ceci n’est pas un conseil médical.',
           en: 'Independent student project, not affiliated with Novartis. Not medical advice.',
         }))),
+        line(tr({ fr: 'La révolution du 3 points', en: 'The 3-point revolution' }), 'term__strong'),
+        line(tr({
+          fr: '30 saisons de tirs NBA sur un terrain en 3D — Python, pandas, WebGL2.',
+          en: '30 seasons of NBA shots on a 3D court — Python, pandas, WebGL2.',
+        })),
         line([dim('→ '), cmdBtn('open projet')]),
       );
     },
