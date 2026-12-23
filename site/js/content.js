@@ -198,21 +198,24 @@ export const TROIS_POINTS = {
 export const CONSTAT = {
   title: { fr: 'Constat', en: 'Constat' },
   windowTitle: { fr: 'Constat — rapport d’exemple', en: 'Constat — sample report' },
-  href: 'https://constat-web.pages.dev/',
+  href: { fr: 'https://constat-web.pages.dev/', en: 'https://constat-web.pages.dev/en/' },
   repo: 'https://github.com/lincyexe/constat',
   summary: {
-    fr: 'Tapez l’adresse d’un site : Constat le note sur 100 et explique à son propriétaire, sans jargon, les 3 choses à corriger d’abord. 28 vérifications, un rapport PDF, aucune inscription. Construit avec des agents IA (Claude et Gemini) que j’ai dirigés.',
-    en: 'Enter a website address: Constat scores it out of 100 and tells its owner, in plain French, the 3 things to fix first. 28 checks, a PDF report, no sign-up. Built with AI agents (Claude and Gemini) under my direction.',
+    fr: 'Tapez l’adresse d’un site\u00a0: Constat le note sur 100 et explique, sans jargon, les 3 choses à corriger d’abord. Outil open source en français et en anglais\u00a0: site web, ligne de commande et action GitHub, sans aucune dépendance. Construit avec des agents IA (Claude et Gemini) que j’ai dirigés.',
+    en: 'Enter a website address: Constat scores it out of 100 and explains, in plain words, the 3 things to fix first. An open-source tool in English and French: website, command line and GitHub Action, with zero dependencies. Built with AI agents (Claude and Gemini) under my direction.',
   },
-  stack: 'JavaScript · Cloudflare Pages',
+  stack: 'JavaScript · Node.js · GitHub Actions',
   open: { fr: 'Essayer l’outil', en: 'Try the tool' },
   code: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
   shot: {
-    webp: 'assets/img/constat/rapport-800.webp 800w, assets/img/constat/rapport-1280.webp 1280w',
-    jpg: 'assets/img/constat/rapport-1280.webp',
+    webp: {
+      fr: 'assets/img/constat/report-fr-800.webp 800w, assets/img/constat/report-fr-1280.webp 1280w',
+      en: 'assets/img/constat/report-en-800.webp 800w, assets/img/constat/report-en-1280.webp 1280w',
+    },
+    jpg: { fr: 'assets/img/constat/report-fr-1280.webp', en: 'assets/img/constat/report-en-1280.webp' },
     alt: {
       fr: 'Rapport de Constat pour un commerce fictif : note de 64 sur 100, trois priorités et un croquis de la page',
-      en: 'Constat report for a fictional shop: a score of 64 out of 100, three priorities and a sketch of the page',
+      en: 'Constat report for a fictional shop: a score of 70 out of 100, three priorities and a sketch of the page',
     },
   },
 };

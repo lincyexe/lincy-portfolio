@@ -326,9 +326,10 @@ export function mount(bodyEl, ctx = {}) {
         })),
         line('Constat', 'term__strong'),
         line(tr({
-          fr: 'Audit de sites web expliqué sans jargon aux petits commerces — JavaScript, Cloudflare Pages Functions.',
-          en: 'Website audits explained in plain words to small shops — JavaScript, Cloudflare Pages Functions.',
+          fr: 'Audit de sites web expliqué sans jargon. Open source : site, ligne de commande et action GitHub — JavaScript, zéro dépendance.',
+          en: 'Website audits explained in plain words. Open source: website, command line and GitHub Action — JavaScript, zero dependencies.',
         })),
+        line(dim('npx github:lincyexe/constat example.com')),
         line([dim('→ '), cmdBtn('open projet')]),
       );
     },

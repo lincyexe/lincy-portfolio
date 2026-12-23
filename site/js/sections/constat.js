@@ -8,12 +8,12 @@ export function init(root) {
   const sizes = '(max-width: 1039px) min(92vw, 640px), 520px';
   const shot = h('div.pl-shot.is-active', {},
     h('picture', {},
-      h('source', { type: 'image/webp', srcset: P.shot.webp, sizes }),
-      h('img', { src: P.shot.jpg, width: 1280, height: 800, loading: 'lazy', decoding: 'async', 'i18n:alt': P.shot.alt }),
+      h('source', { type: 'image/webp', 'i18n:srcset': P.shot.webp, sizes }),
+      h('img', { width: 1280, height: 800, loading: 'lazy', decoding: 'async', 'i18n:src': P.shot.jpg, 'i18n:alt': P.shot.alt }),
     ),
   );
 
-  const win = h('a.pl-win.tp-win', { href: P.href, target: '_blank', rel: 'noopener', 'data-reveal': 'up' },
+  const win = h('a.pl-win.tp-win', { 'i18n:href': P.href, target: '_blank', rel: 'noopener', 'data-reveal': 'up' },
     h('span.pl-win__bar', { 'aria-hidden': 'true' },
       h('span.pl-win__dots', {}, h('i'), h('i'), h('i')),
       h('span.pl-win__title.mono', { text: P.windowTitle }),
@@ -26,7 +26,7 @@ export function init(root) {
     h('p.pl-summary', { 'data-reveal': 'up', text: P.summary }),
     h('p.pl-stack.mono', { 'data-reveal': 'up' }, P.stack),
     h('p.tp-links', { 'data-reveal': 'up' },
-      h('a.tp-link', { href: P.href, target: '_blank', rel: 'noopener', text: P.open }),
+      h('a.tp-link', { 'i18n:href': P.href, target: '_blank', rel: 'noopener', text: P.open }),
       h('a.tp-link.tp-link--quiet', { href: P.repo, target: '_blank', rel: 'noopener', text: P.code }),
     ),
   );
