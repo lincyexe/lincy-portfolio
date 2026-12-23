@@ -86,7 +86,9 @@ export function init(root) {
     h('p.pl-stack.mono', { 'data-reveal': 'up' },
       h('span.sr-only', { text: { fr: `${PROJECT.stackLabel.fr} : `, en: `${PROJECT.stackLabel.en}: ` } }),
       PROJECT.stackShort),
-    h('div', { 'data-reveal': 'up' }, facts),
+    h('div', { 'data-reveal': 'up' },
+      h('a.pl-link', { href: PROJECT.href, target: '_blank', rel: 'noopener', text: PROJECT.open }),
+      facts),
     h('p.pl-disclaimer', { 'data-reveal': 'up', text: PROJECT.disclaimer }),
   );
 

@@ -304,8 +304,8 @@ export function mount(bodyEl, ctx = {}) {
       out(
         line('PharmaLincy', 'term__strong'),
         line(tr({
-          fr: 'En cours (étape 2 sur 6) : analyse de données de santé publiques autour de Cosentyx® (psoriasis) — Python, pandas, OpenFDA, ClinicalTrials.gov et Open Medic.',
-          en: 'In progress (step 2 of 6): analysing public health data around Cosentyx® (psoriasis) — Python, pandas, OpenFDA, ClinicalTrials.gov and Open Medic.',
+          fr: 'En cours (étape 5 sur 6) : analyse de données de santé publiques autour de Cosentyx® (psoriasis) — Python, pandas, OpenFDA, ClinicalTrials.gov et Open Medic.',
+          en: 'In progress (step 5 of 6): analysing public health data around Cosentyx® (psoriasis) — Python, pandas, OpenFDA, ClinicalTrials.gov and Open Medic.',
         })),
         line(tr({
           fr: 'Site vitrine 3D en Three.js et D3, avec 7 graphiques interactifs. Tous les modèles 3D sont générés en code.',
