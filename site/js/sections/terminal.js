@@ -319,6 +319,11 @@ export function mount(bodyEl, ctx = {}) {
           fr: 'Projet étudiant indépendant, non affilié à Novartis. Ceci n’est pas un conseil médical.',
           en: 'Independent student project, not affiliated with Novartis. Not medical advice.',
         }))),
+        line('Lactée', 'term__strong'),
+        line(tr({
+          fr: 'L’histoire de notre galaxie en 3D, en 16 chapitres — Three.js, WebGL2, GLSL.',
+          en: 'The story of our galaxy in 3D, in 16 chapters — Three.js, WebGL2, GLSL.',
+        })),
         line(tr({ fr: 'La révolution du 3 points', en: 'The 3-point revolution' }), 'term__strong'),
         line(tr({
           fr: '30 saisons de tirs NBA sur un terrain en 3D — Python, pandas, WebGL2.',
@@ -330,11 +335,6 @@ export function mount(bodyEl, ctx = {}) {
           en: 'Website audits explained in plain words. Open source: website, command line and GitHub Action — JavaScript, zero dependencies.',
         })),
         line(dim('npx github:lincyexe/constat example.com')),
-        line('Lactée', 'term__strong'),
-        line(tr({
-          fr: 'L’histoire de notre galaxie en 3D, en 16 chapitres — Three.js, WebGL2, GLSL.',
-          en: 'The story of our galaxy in 3D, in 16 chapters — Three.js, WebGL2, GLSL.',
-        })),
         line([dim('→ '), cmdBtn('open projet')]),
       );
     },

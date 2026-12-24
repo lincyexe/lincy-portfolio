@@ -20,10 +20,10 @@ await Promise.allSettled([
   mount('./sections/dock.js', document.querySelector('[data-section="dock"]'), 'dock'),
   mount('./sections/windows.js', document.body, 'windows'),
 ]);
-// Après project.js, qui remplace le contenu de #project-root
+// Après project.js, qui remplace le contenu de #project-root. Dans l'ordre d'affichage.
+await mount('./sections/lactee.js', document.getElementById('project-root'), 'lactee');
 await mount('./sections/trois-points.js', document.getElementById('project-root'), 'trois-points');
 await mount('./sections/constat.js', document.getElementById('project-root'), 'constat');
-await mount('./sections/lactee.js', document.getElementById('project-root'), 'lactee');
 
 reveal(document);
 initScrollspy();
