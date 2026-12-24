@@ -220,6 +220,31 @@ export const CONSTAT = {
   },
 };
 
+export const LACTEE = {
+  title: { fr: 'Lactée', en: 'Lactée' },
+  windowTitle: { fr: 'Lactée — notre galaxie en 3D', en: 'Lactée — our galaxy in 3D' },
+  href: { fr: 'https://lactee.pages.dev/?lang=fr', en: 'https://lactee.pages.dev/?lang=en' },
+  repo: 'https://github.com/lincyexe/lactee',
+  summary: {
+    fr: 'L’histoire de notre galaxie en 3D, en 16 chapitres, de la première étoile à celle dont la lumière est partie à votre naissance. Les étoiles et les planètes sont à leur vraie place\u00a0; galaxies, nébuleuses et trou noir sont calculés en direct par la carte graphique. Construit avec des agents IA (Claude et Gemini) que j’ai dirigés.',
+    en: 'The story of our galaxy in 3D, in 16 chapters, from the first star to the one whose light left when you were born. Stars and planets are where they really are; galaxies, nebulae and the black hole are computed live by the graphics card. Built with AI agents (Claude and Gemini) under my direction.',
+  },
+  stack: 'Three.js · WebGL2 · GLSL · Python',
+  open: { fr: 'Commencer le voyage', en: 'Start the journey' },
+  code: { fr: 'Code sur GitHub', en: 'Code on GitHub' },
+  shot: {
+    webp: {
+      fr: 'assets/img/lactee/home-fr-800.webp 800w, assets/img/lactee/home-fr-1280.webp 1280w',
+      en: 'assets/img/lactee/home-en-800.webp 800w, assets/img/lactee/home-en-1280.webp 1280w',
+    },
+    jpg: { fr: 'assets/img/lactee/home-fr-1280.webp', en: 'assets/img/lactee/home-en-1280.webp' },
+    alt: {
+      fr: 'Écran d’ouverture de Lactée : la Voie lactée en 3D, vue de trois quarts',
+      en: 'Opening screen of Lactée: the Milky Way in 3D, seen at an angle',
+    },
+  },
+};
+
 export const PHOTOS_META = {
   label: { fr: '02 / Photos', en: '02 / Photos' },
   count: { fr: '10 clichés', en: '10 frames' },
